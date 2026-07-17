@@ -24,6 +24,21 @@ interface EngravingProps {
   onOpenEntity: (entityId: string) => void
 }
 
+function hotspotAnchor(hotspot: ImageHotspot): [number, number] {
+  if (hotspot.anchor) return hotspot.anchor
+  if (hotspot.outline?.length) {
+    const total = hotspot.outline.reduce(
+      ([x, y], point) => [x + point[0], y + point[1]],
+      [0, 0],
+    )
+    return [total[0] / hotspot.outline.length, total[1] / hotspot.outline.length]
+  }
+  if (hotspot.box) {
+    return [hotspot.box.x + hotspot.box.width / 2, hotspot.box.y + hotspot.box.height / 2]
+  }
+  return [0.5, 0.5]
+}
+
 function Engraving({ id, caption, hotspots, onOpenEntity }: EngravingProps) {
   const [exploring, setExploring] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -40,33 +55,43 @@ function Engraving({ id, caption, hotspots, onOpenEntity }: EngravingProps) {
     <figure className="engraving">
       <div className={`engraving-image-wrap${exploring ? ' exploring' : ''}`}>
         <img src={imageUrl(id)} loading="lazy" alt={caption ?? 'Engraving'} />
-        {exploring && hotspots.map((hotspot, index) => (
-          <span className="image-hotspot-region" key={hotspot.id}>
-            <span
-              className={`image-hotspot-box${activeId === hotspot.id ? ' active' : ''}`}
-              style={{
-                left: `${hotspot.box.x * 100}%`,
-                top: `${hotspot.box.y * 100}%`,
-                width: `${hotspot.box.width * 100}%`,
-                height: `${hotspot.box.height * 100}%`,
-              }}
+        {exploring && (
+          <>
+            <svg
+              className="image-hotspot-overlay"
+              viewBox="0 0 1000 1000"
+              preserveAspectRatio="none"
               aria-hidden="true"
-            />
-            <button
-              className={`image-hotspot${activeId === hotspot.id ? ' active' : ''}`}
-              type="button"
-              style={{
-                left: `${(hotspot.box.x + hotspot.box.width / 2) * 100}%`,
-                top: `${(hotspot.box.y + hotspot.box.height / 2) * 100}%`,
-              }}
-              onClick={() => setActiveId(hotspot.id)}
-              aria-label={`${index + 1}. ${hotspot.label}`}
-              aria-pressed={activeId === hotspot.id}
             >
-              {index + 1}
-            </button>
-          </span>
-        ))}
+              {hotspots.map((hotspot) => hotspot.outline && (
+                <polygon
+                  className={`image-hotspot-outline${activeId === hotspot.id ? ' active' : ''}`}
+                  key={hotspot.id}
+                  points={hotspot.outline.map(([x, y]) => `${x * 1000},${y * 1000}`).join(' ')}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
+            <span className="image-hotspot-controls">
+              {hotspots.map((hotspot, index) => {
+                const [x, y] = hotspotAnchor(hotspot)
+                return (
+                  <button
+                    className={`image-hotspot${activeId === hotspot.id ? ' active' : ''}`}
+                    key={hotspot.id}
+                    type="button"
+                    style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+                    onClick={() => setActiveId(hotspot.id)}
+                    aria-label={`${index + 1}. ${hotspot.label}`}
+                    aria-pressed={activeId === hotspot.id}
+                  >
+                    {index + 1}
+                  </button>
+                )
+              })}
+            </span>
+          </>
+        )}
       </div>
       {caption && <figcaption>{caption}</figcaption>}
       {hotspots.length > 0 && (
@@ -77,7 +102,9 @@ function Engraving({ id, caption, hotspots, onOpenEntity }: EngravingProps) {
           aria-expanded={exploring}
         >
           <span aria-hidden="true">⌖</span>
-          {exploring ? 'Close illustration guide' : `Explore ${hotspots.length} details`}
+          {exploring
+            ? 'Close illustration guide'
+            : `Explore ${hotspots.length} ${hotspots.length === 1 ? 'detail' : 'details'}`}
         </button>
       )}
       {exploring && active && (

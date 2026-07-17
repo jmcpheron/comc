@@ -28,9 +28,18 @@ make map-images        # Build-time clickable regions linked to graph entities
 make timeline          # Validate chronology and emit source-backed timeline JSON
 ```
 
-Image annotations are generated offline into `web/public/data/image-hotspots.json`.
+Image annotations are generated offline with a story-grounded vision pass into
+`web/public/data/image-hotspots.json`. A SAM 2 segmentation pass turns each
+curated target into a responsive silhouette contour; legacy rectangle data
+falls back to point markers until it is regenerated. The mapper can target
+individual plates during review:
+
+```sh
+make map-images MAP_ARGS="--figure 0023m --figure 0065m --force"
+```
+
 The GitHub Pages reader never receives an API key or calls a model at runtime;
-normalized regions resize with each engraving and remain keyboard accessible.
+normalized contours resize with each engraving and remain keyboard accessible.
 
 ## Web quickstart
 
