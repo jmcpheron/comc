@@ -644,7 +644,7 @@
       "id": "h2",
       "label": "M. Morrel",
       "kind": "person",
-      "entityId": "m-morrel",
+      "entityId": "pierre-morrel",
       "description": "The well-dressed shipowner at right, facing Dantès and holding his hands in approval.",
       "anchor": [
         0.65,
@@ -1697,7 +1697,7 @@
       "id": "h1",
       "label": "Morrel greeting Monte Cristo",
       "kind": "person",
-      "entityId": "m-morrel",
+      "entityId": "pierre-morrel",
       "description": "The man on the left is leaning forward warmly to clasp the visitor’s hand.",
       "box": {
         "x": 0.08,
@@ -2488,7 +2488,7 @@
       "id": "h1",
       "label": "Maximilian crouching",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "A man in a gardener's clothes crouches at the gate and peers inside.",
       "box": {
         "x": 0.228,
@@ -2849,7 +2849,7 @@
       "id": "h1",
       "label": "Morrel standing",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "pierre-morrel",
       "description": "Morrel is standing at the left side of the desk, leaning forward as he pleads.",
       "box": {
         "x": 0.12,
@@ -2983,7 +2983,7 @@
       "id": "h1",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The man in the center is digging with a spade.",
       "box": {
         "x": 0.25,
@@ -5646,7 +5646,7 @@
       "id": "h1",
       "label": "M. Morrel at desk",
       "kind": "person",
-      "entityId": "m-morrel",
+      "entityId": "pierre-morrel",
       "description": "The seated businessman is anxiously consulting papers at his desk.",
       "box": {
         "x": 0.14,
@@ -5780,7 +5780,7 @@
       "id": "h1",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1350",
+      "entityId": "abbe-faria",
       "description": "The kneeling bearded prisoner in the center is the Abbé Faria.",
       "box": {
         "x": 0.22,
@@ -5901,7 +5901,7 @@
       "id": "h1",
       "label": "Morrel seated in his office chair",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "pierre-morrel",
       "description": "Morrel sits tense in the foreground, leaning back in his chair with one hand raised.",
       "box": {
         "x": 0.274,
@@ -6169,7 +6169,7 @@
       "id": "h1",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1350",
+      "entityId": "abbe-faria",
       "description": "The bearded prisoner on the right points sharply toward the bed while facing the visitors.",
       "box": {
         "x": 0.729,
@@ -6316,7 +6316,7 @@
       "id": "h2",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "pierre-morrel",
       "description": "The worried man near the center-right is listening closely with a hand on the woman beside him.",
       "box": {
         "x": 0.47,
@@ -7107,7 +7107,7 @@
       "id": "h2",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "The standing gentleman on the left, facing the count, is Morrel.",
       "box": {
         "x": 0.055,
@@ -7522,7 +7522,7 @@
       "id": "h1",
       "label": "Julie Morrel",
       "kind": "person",
-      "entityId": "julie-morrel",
+      "entityId": "julie",
       "description": "The young woman standing on the stairs, turning back with a joyful expression.",
       "box": {
         "x": 0.23,
@@ -8006,7 +8006,7 @@
       "id": "h1",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1199",
+      "entityId": "abbe-faria",
       "description": "The older bearded prisoner on the left is Abbé Faria, facing Edmond closely.",
       "box": {
         "x": 0.14,
@@ -8168,7 +8168,7 @@
       "id": "h1",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "pierre-morrel",
       "description": "The anxious father stands at left-center, turning toward his daughter as she bursts in.",
       "box": {
         "x": 0.18,
@@ -8315,7 +8315,7 @@
       "id": "h1",
       "label": "Count de Morcerf",
       "kind": "person",
-      "entityId": "count-of-morcerf",
+      "entityId": "fernand",
       "description": "The standing officer in military dress, shown full-length at the center of the engraving.",
       "box": {
         "x": 0.185,
@@ -8462,7 +8462,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1199",
+      "entityId": "abbe-faria",
       "description": "The older bearded prisoner sits on the bed at right, leaning forward as if explaining or questioning.",
       "box": {
         "x": 0.45,
@@ -8529,7 +8529,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "faria",
+      "entityId": "abbe-faria",
       "description": "The older bearded man at right is Abbé Faria, shown speaking and explaining escape plans.",
       "box": {
         "x": 0.429,
@@ -8717,7 +8717,7 @@
       "id": "h1",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "faria",
+      "entityId": "abbe-faria",
       "description": "An elderly man sits at the table on the right, leaning on his hand.",
       "box": {
         "x": 0.63,
@@ -8998,7 +8998,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1350",
+      "entityId": "abbe-faria",
       "description": "The older man on the right faces Edmond and gestures as if explaining something.",
       "box": {
         "x": 0.473,
@@ -9186,7 +9186,7 @@
       "id": "h2",
       "label": "Count of Monte Cristo",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The elegant man on the right stands facing Bertuccio in the garden.",
       "box": {
         "x": 0.55,
@@ -9335,7 +9335,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1350",
+      "entityId": "abbe-faria",
       "description": "The man lying on the bed is writhing in a violent fit with his head thrown back.",
       "box": {
         "x": 0.533,
@@ -9415,7 +9415,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "abbe-faria-1350",
+      "entityId": "abbe-faria",
       "description": "The older prisoner on the right reclines at the table with a weak, extended arm.",
       "box": {
         "x": 0.468,
@@ -9791,7 +9791,7 @@
       "id": "h1",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The young man on the left is holding a fan of cards at the table.",
       "box": {
         "x": 0.16,
@@ -10113,7 +10113,7 @@
       "id": "h1",
       "label": "Sinbad the Sailor",
       "kind": "person",
-      "entityId": "sinbad",
+      "entityId": "edmond-dantes",
       "description": "A man in oriental dress stands posed as the mysterious benefactor Sinbad.",
       "box": {
         "x": 0.29,
@@ -10528,7 +10528,7 @@
       "id": "h2",
       "label": "Abbé Faria",
       "kind": "person",
-      "entityId": "faria",
+      "entityId": "abbe-faria",
       "description": "The older bearded man on the right is shown convulsing and fading.",
       "box": {
         "x": 0.33,
@@ -10757,7 +10757,7 @@
       "id": "h1",
       "label": "Dying Faria on the bed",
       "kind": "person",
-      "entityId": "faria",
+      "entityId": "abbe-faria",
       "description": "The bearded man is lying back on the bed, visibly weakened and near death.",
       "box": {
         "x": 0.617,
@@ -15311,7 +15311,7 @@
       "id": "h3",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "The standing young man behind the chair, visible from the chest up.",
       "box": {
         "x": 0.42,
@@ -15724,7 +15724,7 @@
       "id": "h6",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The young man seated near Noirtier, shown in profile with one hand near his face.",
       "box": {
         "x": 0.56,
@@ -16329,7 +16329,7 @@
       "id": "h2",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "Morrel is the distraught man rushing toward Valentine from the left.",
       "box": {
         "x": 0.03,
@@ -16396,7 +16396,7 @@
       "id": "h2",
       "label": "Count at right",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The elegant man on the right is pointing at the accused during the tense exchange.",
       "box": {
         "x": 0.618,
@@ -17185,7 +17185,7 @@
       "id": "h2",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "The young officer kneeling in the center, leaning forward to take leave.",
       "box": {
         "x": 0.27,
@@ -18806,7 +18806,7 @@
       "id": "h3",
       "label": "Maximilian",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The standing man on the right, turned toward the others with one hand raised, is Maximilian.",
       "box": {
         "x": 0.57,
@@ -19422,7 +19422,7 @@
       "id": "h2",
       "label": "Maximilian",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The man standing behind him is Maximilian, watching the city in silence.",
       "box": {
         "x": 0.21,
@@ -23930,7 +23930,7 @@
       "id": "h1",
       "label": "Maximilian",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "A young man stands beside the bed, leaning toward Valentine as if speaking softly to her.",
       "box": {
         "x": 0.303,
@@ -24010,7 +24010,7 @@
       "id": "h1",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The grieving man stands by the grave with his head lowered and one hand at his chest.",
       "box": {
         "x": 0.448,
@@ -24667,7 +24667,7 @@
       "id": "h2",
       "label": "Maximilian at the window",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "Maximilian leans out from the open window, speaking to Valentine below.",
       "box": {
         "x": 0.694,
@@ -24868,7 +24868,7 @@
       "id": "h2",
       "label": "Maximilian Morrel",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "Morrel is the man on the left, standing close to the count on the cliff.",
       "box": {
         "x": 0.253,
@@ -24922,7 +24922,7 @@
       "id": "h1",
       "label": "Morrel climbing the wall",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "A young man in dark clothes is perched on the garden wall, climbing over it cautiously.",
       "box": {
         "x": 0.36,
@@ -25391,7 +25391,7 @@
       "id": "h1",
       "label": "Seated Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "A distressed man sits slumped on the bench with his head bowed and one hand at his face.",
       "box": {
         "x": 0.38,
@@ -26246,7 +26246,7 @@
       "id": "h1",
       "label": "Count of Monte Cristo",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The tall man in the wide-brimmed hat stands coolly with a cane, facing Albert.",
       "box": {
         "x": 0.194,
@@ -26501,7 +26501,7 @@
       "id": "h1",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "A solemn young man stands beside the bed, watching the scene with concern.",
       "box": {
         "x": 0.05,
@@ -27192,7 +27192,7 @@
       "id": "h1",
       "label": "Maximilian rushing in",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "The young man in the foreground is rushing toward the bedside in alarm.",
       "box": {
         "x": 0.16,
@@ -28000,7 +28000,7 @@
       "id": "h3",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "The young man stands beside the chair, watching the exchange with concern.",
       "box": {
         "x": 0.73,
@@ -29056,7 +29056,7 @@
       "id": "h3",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "The other tall-hatted man beside Château-Renaud is Morrel, shown among the mourners.",
       "box": {
         "x": 0.847,
@@ -29190,7 +29190,7 @@
       "id": "h1",
       "label": "Morrel carrying Valentine",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "Morrel strides forward with Valentine limp in his arms, carrying her out of the room.",
       "box": {
         "x": 0.22,
@@ -30143,7 +30143,7 @@
       "id": "h2",
       "label": "The Count",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The man at left is handing over the message and addressing Albert urgently.",
       "box": {
         "x": 0.168,
@@ -30331,7 +30331,7 @@
       "id": "h1",
       "label": "Count de Morcerf",
       "kind": "person",
-      "entityId": "count-of-morcerf",
+      "entityId": "fernand",
       "description": "The standing man on the right is Count de Morcerf, holding the newspaper open before him.",
       "box": {
         "x": 0.475,
@@ -31512,7 +31512,7 @@
       "id": "h1",
       "label": "Count de Morcerf",
       "kind": "person",
-      "entityId": "count-of-morcerf",
+      "entityId": "fernand",
       "description": "The man standing in the doorway at left, entering the chamber.",
       "box": {
         "x": 0.184,
@@ -33881,7 +33881,7 @@
       "id": "h2",
       "label": "Count Morrel",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "One seated passenger in the boat appears to be Morrel, traveling with the count.",
       "box": {
         "x": 0.472,
@@ -34781,7 +34781,7 @@
       "id": "h1",
       "label": "Maximilian kneeling",
       "kind": "person",
-      "entityId": "maximilian",
+      "entityId": "maximilian-morrel",
       "description": "A man is kneeling in grief beside the tomb, matching Maximilian at Valentine’s grave.",
       "box": {
         "x": 0.141,
@@ -35278,7 +35278,7 @@
       "id": "h1",
       "label": "fainting young man",
       "kind": "person",
-      "entityId": "morrel",
+      "entityId": "maximilian-morrel",
       "description": "Morrel lies slumped on the couch, overcome by the opiate and drifting into unconsciousness.",
       "box": {
         "x": 0.43,
@@ -36118,7 +36118,7 @@
       "id": "h1",
       "label": "Count Monte Cristo",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The count stands at left, holding a pistol and facing the veiled woman.",
       "box": {
         "x": 0.11,
@@ -36332,7 +36332,7 @@
       "id": "h2",
       "label": "Morrel",
       "kind": "person",
-      "entityId": "m-morrel",
+      "entityId": "pierre-morrel",
       "description": "The anxious shipowner on the left, leaning forward in appeal.",
       "box": {
         "x": 0.049,
@@ -36948,7 +36948,7 @@
       "id": "h1",
       "label": "Count departing on the right",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The man in the dark coat at the right is turning away as he leaves the cliff.",
       "box": {
         "x": 0.588,
@@ -37752,7 +37752,7 @@
       "id": "h2",
       "label": "Count Monte Cristo",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The standing man at right leans toward Haydée in a formal pose.",
       "box": {
         "x": 0.48,
@@ -38930,7 +38930,7 @@
       "id": "h2",
       "label": "Monte Cristo",
       "kind": "person",
-      "entityId": "count",
+      "entityId": "edmond-dantes",
       "description": "The Count stands beside Haydée, calmly presenting the glass and signaling courage.",
       "box": {
         "x": 0.54,
