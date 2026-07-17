@@ -1,4 +1,4 @@
-.PHONY: chapters index-sample index-full merge export timeline knowledge images describe map-images
+.PHONY: chapters index-sample index-full merge export intrigue fix-hotspots timeline knowledge images describe map-images
 
 # Engravings: download originals (cached), emit web webp, caption via vision
 images:
@@ -34,6 +34,16 @@ merge:
 export:
 	uv run python -m comc_pipeline.export_web
 	uv run python -m comc_pipeline.export_mentions
+	uv run python -m comc_pipeline.fix_hotspot_ids
+	uv run python -m comc_pipeline.export_intrigue
+
+# Repair committed hotspot links after the alias merge changes graph slugs
+fix-hotspots:
+	uv run python -m comc_pipeline.fix_hotspot_ids
+
+# Persona (intrigue-layer) data from curated/aliases.yaml
+intrigue:
+	uv run python -m comc_pipeline.export_intrigue
 
 test:
 	uv run python -m unittest discover -s tests

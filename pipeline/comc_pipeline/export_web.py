@@ -1,8 +1,7 @@
 """Stage 4: GraphRAG parquet -> web-ready JSON in web/public/data/graph/.
 
-Phase 1 (raw) version: no alias merge yet — exports entities as extracted so the
-duplicate-node problem is visible in the UI. Layout is precomputed here so the
-client only renders.
+Applies the curated alias merge (Stage 3), then exports the canonical graph.
+Layout is precomputed here so the client only renders.
 """
 
 from __future__ import annotations
@@ -109,9 +108,21 @@ def main() -> None:
         strong_gravity=True, distributed_action=True, linlog=True, weight=None,
     )
 
+    # A curated entry may clamp chapter presence: a blended node (e.g. bare
+    # "Morrel") can inherit text units from before the character enters.
+    min_chapter = {
+        e["id"]: int(e["min_chapter"])
+        for e in merge_aliases.load_aliases()
+        if e.get("min_chapter")
+    }
+
     entities_json = []
     for row in kept.itertuples():
         x, y = pos.get(row.slug, (0.0, 0.0))
+        chapters = chapters_for(row.text_unit_ids)
+        floor = min_chapter.get(row.canonical_id)
+        if floor:
+            chapters = [c for c in chapters if c >= floor]
         entities_json.append({
             "id": row.slug,
             "name": row.title.title() if row.title.isupper() else row.title,
@@ -120,7 +131,7 @@ def main() -> None:
             "description": row.description or "",
             "degree": int(row.degree),
             "community": entity_community.get(row.id, -1),
-            "chapters": chapters_for(row.text_unit_ids),
+            "chapters": chapters,
             "x": round(float(x) * 100, 2),
             "y": round(float(y) * 100, 2),
         })

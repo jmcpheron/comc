@@ -15,7 +15,7 @@ events:
     summary: Edmond Dantès brings the Pharaon safely into port, poised to become its captain and marry Mercédès.
     chapter: 1
     paragraph: 0
-    entity_ids: [edmond-dantes, mercedes-150, m-morrel]
+    entity_ids: [edmond-dantes, mercedes, pierre-morrel]
 
   - id: denunciation-written
     sort_date: 1815-02-26
@@ -39,7 +39,7 @@ events:
     summary: The celebration at La Réserve ends when a magistrate arrests Edmond as a suspected Bonapartist agent.
     chapter: 5
     paragraph: 54
-    entity_ids: [edmond-dantes, mercedes-150, danglars, fernand]
+    entity_ids: [edmond-dantes, mercedes, danglars, fernand]
 
   - id: villefort-burns-letter
     sort_date: 1815-02-28
@@ -63,7 +63,7 @@ events:
     summary: Napoleon's defeat ends the Hundred Days. Morrel's petitions cease, and Dantès remains forgotten in the Château d’If.
     chapter: 13
     paragraph: 65
-    entity_ids: [edmond-dantes, m-morrel, villefort]
+    entity_ids: [edmond-dantes, pierre-morrel, villefort]
 
   - id: prison-inspection
     sort_date: 1816-07-30
@@ -87,7 +87,7 @@ events:
     summary: After nearly four years alone, Dantès hears digging. The tunnel brings him a teacher, friend, and intellectual father.
     chapter: 15
     paragraph: 130
-    entity_ids: [edmond-dantes, abbe-faria-1350]
+    entity_ids: [edmond-dantes, abbe-faria]
 
   - id: faria-dies
     sort_date: 1829-01-15
@@ -99,7 +99,7 @@ events:
     summary: A final seizure kills the abbé after he has educated Edmond and entrusted him with the secret of the Spada treasure.
     chapter: 19
     paragraph: 47
-    entity_ids: [edmond-dantes, abbe-faria-1350]
+    entity_ids: [edmond-dantes, abbe-faria]
 
   - id: dantes-escapes
     sort_date: 1829-01-16
@@ -111,7 +111,7 @@ events:
     summary: Dantès takes Faria's place in the burial sack, is thrown into the sea, cuts himself free, and swims toward liberty.
     chapter: 20
     paragraph: 46
-    entity_ids: [edmond-dantes, abbe-faria-1350]
+    entity_ids: [edmond-dantes, abbe-faria]
 
   - id: treasure-found
     sort_date: 1829-02-01
@@ -123,7 +123,7 @@ events:
     summary: On Monte Cristo, Edmond opens the hidden coffer of gold, jewels, and coin that will finance his reinvention.
     chapter: 24
     paragraph: 54
-    entity_ids: [edmond-dantes, abbe-faria-1350]
+    entity_ids: [edmond-dantes, abbe-faria]
 
   - id: caderousse-confesses
     sort_date: 1829-05-01
@@ -135,7 +135,7 @@ events:
     summary: Disguised as Abbé Busoni, Edmond hears Caderousse name Danglars as author of the denunciation and Fernand as the man who posted it.
     chapter: 27
     paragraph: 43
-    entity_ids: [edmond-dantes, caderousse, danglars, fernand, villefort, mercedes-150]
+    entity_ids: [{id: edmond-dantes, as: Abbé Busoni}, caderousse, danglars, fernand, villefort, mercedes]
 
   - id: morrel-extension
     sort_date: 1829-06-05
@@ -147,7 +147,7 @@ events:
     summary: In another disguise, Edmond buys Morrel's debts and extends the failing shipowner's obligations to September.
     chapter: 29
     paragraph: 120
-    entity_ids: [edmond-dantes, m-morrel]
+    entity_ids: [edmond-dantes, pierre-morrel]
 
   - id: pharaon-restored
     sort_date: 1829-09-05
@@ -159,7 +159,7 @@ events:
     summary: As Morrel faces ruin, his debts are paid and a perfect replacement for the lost Pharaon sails into Marseilles.
     chapter: 30
     paragraph: 138
-    entity_ids: [edmond-dantes, m-morrel, maximilian-morrel]
+    entity_ids: [edmond-dantes, pierre-morrel, maximilian-morrel]
 
   - id: peppino-pardoned
     sort_date: 1838-02-23
@@ -171,7 +171,7 @@ events:
     summary: Before Franz and Albert, Monte Cristo secures Peppino's last-minute pardon and displays his influence over Rome's hidden machinery.
     chapter: 35
     paragraph: 121
-    entity_ids: [franz, albert, count-of-monte-cristo]
+    entity_ids: [franz, albert, {id: edmond-dantes, as: The Count of Monte Cristo}]
 
   - id: albert-rescued
     sort_date: 1838-02-27
@@ -183,7 +183,7 @@ events:
     summary: When Luigi Vampa kidnaps Albert for ransom, the Count enters the catacombs and obtains his release with a word.
     chapter: 37
     paragraph: 194
-    entity_ids: [albert, franz, count-of-monte-cristo]
+    entity_ids: [albert, franz, {id: edmond-dantes, as: The Count of Monte Cristo}]
 
   - id: count-arrives-paris
     sort_date: 1838-05-21
@@ -195,7 +195,7 @@ events:
     summary: Precisely three months after his promise in Rome, the Count arrives for breakfast at Albert's home and meets the families tied to Edmond's past.
     chapter: 39
     paragraph: 0
-    entity_ids: [count-of-monte-cristo, albert, mercedes-150, fernand]
+    entity_ids: [{id: edmond-dantes, as: The Count of Monte Cristo}, albert, mercedes, fernand]
 
   - id: auteuil-dinner
     sort_date: 1838-07-01
@@ -207,7 +207,7 @@ events:
     summary: At dinner, Monte Cristo recounts the discovery of an infant's skeleton, terrifying Villefort and Madame Danglars with their buried crime.
     chapter: 63
     paragraph: 101
-    entity_ids: [count-of-monte-cristo, villefort, madame-danglars]
+    entity_ids: [{id: edmond-dantes, as: The Count of Monte Cristo}, villefort, madame-danglars]
 
   - id: noirtier-confesses
     sort_date: 1838-07-15
@@ -231,7 +231,7 @@ events:
     summary: After attempting to rob Monte Cristo, Caderousse is stabbed by Benedetto and dies after signing an accusation against him.
     chapter: 83
     paragraph: 27
-    entity_ids: [caderousse, count-of-monte-cristo, andrea]
+    entity_ids: [caderousse, {id: edmond-dantes, as: The Count of Monte Cristo}, andrea]
 
   - id: haydee-testifies
     sort_date: 1838-08-15
@@ -243,7 +243,7 @@ events:
     summary: Before the Chamber of Peers, Haydée identifies Fernand as the officer who betrayed Ali Pasha and sold his wife and daughter.
     chapter: 86
     paragraph: 76
-    entity_ids: [haydee, fernand, count-of-monte-cristo, albert]
+    entity_ids: [haydee, fernand, {id: edmond-dantes, as: The Count of Monte Cristo}, albert]
 
   - id: duel-averted
     sort_date: 1838-08-16
@@ -255,7 +255,7 @@ events:
     summary: After Mercédès reveals Edmond's identity and the truth of Fernand's betrayal, Albert publicly apologizes instead of fighting the Count.
     chapter: 90
     paragraph: 148
-    entity_ids: [albert, mercedes-150, count-of-monte-cristo]
+    entity_ids: [albert, mercedes, {id: edmond-dantes, as: The Count of Monte Cristo}]
 
   - id: fernand-dies
     sort_date: 1838-08-16
@@ -267,7 +267,7 @@ events:
     summary: Stripped of honor and abandoned by his family, Fernand recognizes Edmond beneath the Count's disguise and takes his own life.
     chapter: 92
     paragraph: 102
-    entity_ids: [fernand, count-of-monte-cristo, mercedes-150, albert]
+    entity_ids: [fernand, {id: edmond-dantes, as: The Count of Monte Cristo}, mercedes, albert]
 
   - id: valentine-apparently-dies
     sort_date: 1839-09-01
@@ -279,7 +279,7 @@ events:
     summary: Monte Cristo's protective plan is hidden even from Maximilian, who believes poison has taken Valentine from him.
     chapter: 102
     paragraph: 20
-    entity_ids: [valentine, maximilian-morrel, count-of-monte-cristo, madame-de-villefort]
+    entity_ids: [valentine, maximilian-morrel, {id: edmond-dantes, as: The Count of Monte Cristo}, madame-de-villefort]
 
   - id: danglars-flees
     sort_date: 1839-09-02
@@ -291,7 +291,7 @@ events:
     summary: Forced to honor enormous withdrawals, Danglars gathers the cash that remains, readies his passport, and prepares to flee Paris.
     chapter: 104
     paragraph: 162
-    entity_ids: [danglars, count-of-monte-cristo]
+    entity_ids: [danglars, {id: edmond-dantes, as: The Count of Monte Cristo}]
 
   - id: benedetto-trial
     sort_date: 1839-09-03
@@ -315,7 +315,7 @@ events:
     summary: Villefort finds his wife and young son dead. Faced with the cost of his design, Monte Cristo admits he has gone too far.
     chapter: 111
     paragraph: 64
-    entity_ids: [villefort, count-of-monte-cristo, madame-de-villefort]
+    entity_ids: [villefort, {id: edmond-dantes, as: The Count of Monte Cristo}, madame-de-villefort]
 
   - id: danglars-pardoned
     sort_date: 1839-10-04
@@ -327,7 +327,7 @@ events:
     summary: After forcing Danglars to understand the hunger suffered by Edmond's father, Monte Cristo reveals himself, forgives his last enemy, and lets him live.
     chapter: 116
     paragraph: 77
-    entity_ids: [danglars, edmond-dantes, count-of-monte-cristo]
+    entity_ids: [danglars, edmond-dantes]
 
   - id: wait-and-hope
     sort_date: 1839-10-05

@@ -1,0 +1,28 @@
+[
+  {
+    "entityId": "edmond-dantes",
+    "canonical": "Edmond Dantès",
+    "personas": [
+      {
+        "alias": "Number 34",
+        "first_chapter": 14
+      },
+      {
+        "alias": "Abbé Busoni",
+        "first_chapter": 26
+      },
+      {
+        "alias": "Sinbad the Sailor",
+        "first_chapter": 31
+      },
+      {
+        "alias": "The Count of Monte Cristo",
+        "first_chapter": 31
+      },
+      {
+        "alias": "Lord Wilmore",
+        "first_chapter": 50
+      }
+    ]
+  }
+]

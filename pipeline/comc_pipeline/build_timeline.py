@@ -21,7 +21,6 @@ OUTPUT_PATH = PROJECT_DIR / "web" / "public" / "data" / "timeline" / "events.jso
 
 PRECISIONS = {"exact", "approximate", "circa", "relative"}
 PHASES = {"fall", "prison", "rebirth", "rome", "paris", "reckoning"}
-DISPLAY_NAMES = {"count-of-monte-cristo": "Count of Monte Cristo"}
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
 
@@ -82,18 +81,27 @@ def build() -> dict[str, Any]:
         if not isinstance(paragraph_number, int) or not 0 <= paragraph_number < len(paragraphs):
             raise ValueError(f"{event_id}: paragraph {paragraph_number} is outside chapter {chapter_number}")
 
-        participant_ids = event.pop("entity_ids", [])
-        missing_entities = [entity_id for entity_id in participant_ids if entity_id not in entity_names]
-        if missing_entities:
-            raise ValueError(f"{event_id}: unknown graph entities: {', '.join(missing_entities)}")
+        # Participants are graph entity ids; a mapping form {id, as} labels the
+        # persona worn in this scene (the Count, Abbé Busoni) while validating
+        # and linking as the underlying entity.
+        participants: list[dict[str, str]] = []
+        for ref in event.pop("entity_ids", []):
+            if isinstance(ref, dict):
+                entity_id, display = ref.get("id"), ref.get("as")
+                if not entity_id or not display:
+                    raise ValueError(f"{event_id}: participant mappings need id and as")
+            else:
+                entity_id, display = ref, None
+            if entity_id not in entity_names:
+                raise ValueError(f"{event_id}: unknown graph entity: {entity_id}")
+            participants.append(
+                {"id": entity_id, "name": display or entity_names[entity_id]}
+            )
 
         event["sort_date"] = sort_date.isoformat()
         event["chapter_title"] = chapter["title"]
         event["source_excerpt"] = clean_excerpt(paragraphs[paragraph_number])
-        event["participants"] = [
-            {"id": entity_id, "name": DISPLAY_NAMES.get(entity_id, entity_names[entity_id])}
-            for entity_id in participant_ids
-        ]
+        event["participants"] = participants
         output_events.append(event)
 
     return {

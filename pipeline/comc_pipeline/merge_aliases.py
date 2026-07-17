@@ -106,7 +106,8 @@ def apply_merge(
             "human_readable_id": primary["human_readable_id"],
             "title": entry["canonical"],
             "type": entry.get("type", str(primary["type"]).lower()).upper(),
-            "description": max(group["description"].fillna(""), key=len),
+            "description": entry.get("description", "").strip()
+            or max(group["description"].fillna(""), key=len),
             "text_unit_ids": tu,
             "frequency": int(group["frequency"].sum()),
             "degree": int(group["degree"].max()),  # recomputed properly at export
