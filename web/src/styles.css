@@ -569,7 +569,14 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   max-width: 34rem;
   text-align: center;
 }
+.engraving-image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
 .engraving img {
+  display: block;
   max-width: 100%;
   border: 1px solid var(--rule);
   padding: 0.5rem;
@@ -589,6 +596,115 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   margin-left: auto;
   margin-right: auto;
 }
+
+.engraving-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  margin-top: 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  padding: 0.35rem 0.8rem;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.engraving-explore:hover,
+.engraving-explore.active { border-color: var(--gold); color: var(--crimson); }
+.engraving-explore span { color: var(--gold); font-size: 1.1rem; }
+
+.image-hotspot-box {
+  position: absolute;
+  border: 1.5px dashed color-mix(in srgb, var(--crimson) 80%, transparent);
+  border-radius: 12%;
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  pointer-events: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.image-hotspot-box.active {
+  border-style: solid;
+  border-color: var(--crimson);
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
+.image-hotspot {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--crimson);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+  color: var(--paper);
+  font: 600 0.74rem/1 var(--display);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.image-hotspot:hover,
+.image-hotspot:focus-visible,
+.image-hotspot.active {
+  outline: none;
+  background: var(--gold);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-card {
+  max-width: 28rem;
+  margin: 0.75rem auto 0;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: left;
+  animation: rise 0.2s ease both;
+}
+.hotspot-card .kicker {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hotspot-card h4 {
+  margin: 0.1rem 0 0.2rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 550;
+}
+.hotspot-card > p:not(.kicker) { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+.hotspot-card button {
+  min-height: 2.5rem;
+  margin-top: 0.65rem;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.45rem 0.75rem;
+  background: var(--crimson);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hotspot-card button:hover { background: color-mix(in srgb, var(--crimson) 82%, var(--ink)); }
 
 .endmark {
   text-align: center;
@@ -1051,6 +1167,13 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
     text-align: left;
     hyphens: none;
   }
+  .engraving { margin: 1.8rem -0.25rem; }
+  .engraving-explore { min-height: 2.8rem; padding: 0.45rem 0.9rem; font-size: 0.72rem; }
+  .image-hotspot { width: 2.75rem; height: 2.75rem; font-size: 0.8rem; }
+  .hotspot-card { margin-left: 0.25rem; margin-right: 0.25rem; padding: 0.9rem 1rem; }
+  .hotspot-card h4 { font-size: 1.4rem; }
+  .hotspot-card > p:not(.kicker) { font-size: 1rem; }
+  .hotspot-card button { width: 100%; min-height: 3rem; }
   .prose [data-reader-paragraph] { scroll-margin-top: 7.7rem; }
   .bookmark-marker { left: -0.72rem; }
   .pager a {

@@ -22,7 +22,14 @@ cd pipeline
 cp .env.example .env   # add your OpenAI key
 uv sync
 make chapters          # Stage 0: HTML → chapter JSON + graphrag input
+make images            # Download/optimize the 449 public-domain engravings
+make describe          # Build-time vision captions
+make map-images        # Build-time clickable regions linked to graph entities
 ```
+
+Image annotations are generated offline into `web/public/data/image-hotspots.json`.
+The GitHub Pages reader never receives an API key or calls a model at runtime;
+normalized regions resize with each engraving and remain keyboard accessible.
 
 ## Web quickstart
 
