@@ -43,15 +43,38 @@ def rules_ready() -> bool:
 
 def build_canonical_map(titles: list[str], alias_entries: list[dict]) -> dict[str, dict]:
     """raw title -> alias entry, for every title that matches an entry."""
-    mapping: dict[str, dict] = {}
-    for title in titles:
-        for entry in alias_entries:
-            if merge_rules.matches(title, entry["aliases"]):
-                if title in mapping and mapping[title] is not entry:
-                    print(f"⚠ '{title}' matches both {mapping[title]['id']} and {entry['id']}",
-                          file=sys.stderr)
-                mapping[title] = entry
-    return mapping
+    by_key: dict[str, dict] = {}
+    for entry in alias_entries:
+        # Canonical display names are always valid surface forms, even if an
+        # editor does not repeat them in the aliases list.
+        for alias in [entry["canonical"], *entry.get("aliases", [])]:
+            key = merge_rules.normalize(alias)
+            previous = by_key.get(key)
+            if previous is not None and previous["id"] != entry["id"]:
+                raise ValueError(
+                    f"normalized alias {key!r} belongs to both "
+                    f"{previous['id']!r} and {entry['id']!r}"
+                )
+            by_key[key] = entry
+
+    return {
+        title: by_key[key]
+        for title in titles
+        if (key := merge_rules.normalize(title)) in by_key
+    }
+
+
+def merged_aliases(entry: dict, raw_titles: list[str]) -> list[str]:
+    """Return readable aliases, deduplicated by the shared comparison key."""
+    aliases: list[str] = []
+    seen = {merge_rules.normalize(entry["canonical"])}
+    # Prefer hand-edited spellings; append only genuinely new extracted forms.
+    for alias in [*entry.get("aliases", []), *sorted(raw_titles)]:
+        key = merge_rules.normalize(alias)
+        if key and key not in seen:
+            seen.add(key)
+            aliases.append(alias)
+    return aliases
 
 
 def apply_merge(
@@ -88,7 +111,7 @@ def apply_merge(
             "frequency": int(group["frequency"].sum()),
             "degree": int(group["degree"].max()),  # recomputed properly at export
             "canonical_id": entry["id"],
-            "merged_aliases": sorted(set(group["title"]) - {entry["canonical"]}),
+            "merged_aliases": merged_aliases(entry, group["title"].tolist()),
         })
         drop_ids.update(group["id"])
         for t in group["title"]:
