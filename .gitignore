@@ -8,6 +8,7 @@ __pycache__/
 
 # GraphRAG intermediates (cache is precious locally — never commit, never delete casually)
 pipeline/graphrag/input/
+pipeline/graphrag/input_all/
 pipeline/graphrag/output/
 pipeline/graphrag/cache/
 pipeline/graphrag/logs/

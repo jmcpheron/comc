@@ -3,7 +3,8 @@
 Outputs:
   web/public/data/book/toc.json               [{n, id, title, volume, words}]
   web/public/data/book/chapters/chNNN.json    {n, id, title, volume, paragraphs: [html]}
-  pipeline/graphrag/input/chNNN.txt           plain text, one document per chapter
+  pipeline/graphrag/input_all/chNNN.txt       plain text, one document per chapter
+                                              (Makefile syncs a subset or all into graphrag/input/)
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "text" / "comc.html"
 BOOK_DIR = REPO / "web" / "public" / "data" / "book"
-INPUT_DIR = REPO / "pipeline" / "graphrag" / "input"
+INPUT_DIR = REPO / "pipeline" / "graphrag" / "input_all"
 
 # Inline tags preserved in reader HTML; everything else is unwrapped to text.
 KEEP_INLINE = {"i", "b", "br"}
