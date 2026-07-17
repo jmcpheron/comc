@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { imageUrl, loadChapter, loadImageDescriptions, loadImageHotspots, loadMentions, loadToc } from '../lib/data'
-import { useApp } from '../store'
+import { useApp, type Annotation } from '../store'
 import type { Chapter, ImageDescriptions, ImageHotspot, ImageHotspots, Mention, TocEntry } from '../types'
 import TocDrawer from './TocDrawer'
 import AnnotationPanel from './AnnotationPanel'
