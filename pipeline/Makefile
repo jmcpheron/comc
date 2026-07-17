@@ -1,4 +1,4 @@
-.PHONY: chapters index-sample index-full merge export timeline knowledge images describe
+.PHONY: chapters index-sample index-full merge export test timeline knowledge images describe
 
 # Engravings: download originals (cached), emit web webp, caption via vision
 images:
@@ -30,6 +30,9 @@ merge:
 export:
 	uv run python -m comc_pipeline.export_web
 	uv run python -m comc_pipeline.export_mentions
+
+test:
+	uv run python -m unittest discover -s tests
 
 timeline:
 	@echo "Phase 3: timeline extraction (not yet wired)"

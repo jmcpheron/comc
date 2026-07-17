@@ -4,6 +4,7 @@ import { SigmaContainer, useLoadGraph, useRegisterEvents, useSigma } from '@reac
 import '@react-sigma/core/lib/style.css'
 import { Link } from 'react-router-dom'
 import { loadGraph } from '../lib/data'
+import { normalizeName, resolveGraphEntity } from '../lib/nameMatching'
 import { useApp } from '../store'
 import type { GraphData, GraphEntity } from '../types'
 
@@ -171,15 +172,15 @@ export default function GraphView() {
   }, [])
 
   const selected = useMemo(
-    () => data?.entities.find((e) => e.id === selectedId) ?? null,
+    () => resolveGraphEntity(data?.entities ?? [], selectedId),
     [data, selectedId],
   )
   const matches = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase()
+    const needle = normalizeName(query)
     if (!needle || !data) return []
     return data.entities
       .filter((entity) =>
-        [entity.name, ...entity.aliases].some((name) => name.toLocaleLowerCase().includes(needle)),
+        [entity.name, ...entity.aliases].some((name) => normalizeName(name).includes(needle)),
       )
       .sort((a, b) => b.degree - a.degree)
       .slice(0, 7)
@@ -222,7 +223,7 @@ export default function GraphView() {
         settings={sigmaSettings}
       >
         <GraphLoader data={data} />
-        <GraphSelection selectedId={selectedId} />
+        <GraphSelection selectedId={selected?.id ?? null} />
       </SigmaContainer>
       <div className="graph-toolbar">
         <Link className="back-to-book" to={backHref}>
