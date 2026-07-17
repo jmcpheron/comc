@@ -54,6 +54,7 @@ export default function Reader() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [currentParagraph, setCurrentParagraph] = useState(0)
   const restoringRef = useRef(false)
+  const drawerOpenRef = useRef(false)
   const selectEntity = useApp((s) => s.selectEntity)
 
   useEffect(() => {
@@ -122,7 +123,7 @@ export default function Reader() {
     let frame = 0
     const updatePosition = () => {
       frame = 0
-      if (restoringRef.current) return
+      if (restoringRef.current || drawerOpenRef.current) return
       const paragraphs = [...document.querySelectorAll<HTMLElement>('[data-reader-paragraph]')]
       const readingLine = Math.min(window.innerHeight * 0.32, 240)
       let visible = 0
@@ -192,6 +193,18 @@ export default function Reader() {
     })
   }
 
+  const openDrawer = () => {
+    drawerOpenRef.current = true
+    setDrawerOpen(true)
+  }
+
+  const closeDrawer = () => {
+    setDrawerOpen(false)
+    requestAnimationFrame(() => {
+      drawerOpenRef.current = false
+    })
+  }
+
   const bookmarkedParagraphs = useMemo(
     () => new Set(bookmarks.filter((bookmark) => bookmark.chapter === n).map((bookmark) => bookmark.paragraph)),
     [bookmarks, n],
@@ -204,7 +217,7 @@ export default function Reader() {
   return (
     <main className="reader">
       <div className="reader-toolbar">
-        <button className="drawer-btn" type="button" onClick={() => setDrawerOpen(true)}>
+        <button className="drawer-btn" type="button" onClick={openDrawer}>
           <span aria-hidden="true">☰</span> Contents
           {bookmarks.length > 0 && <span className="bookmark-count">{bookmarks.length}</span>}
         </button>
@@ -291,7 +304,7 @@ export default function Reader() {
           current={n}
           bookmarks={bookmarks}
           onRemoveBookmark={removeBookmark}
-          onClose={() => setDrawerOpen(false)}
+          onClose={closeDrawer}
         />
       )}
     </main>

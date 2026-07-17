@@ -68,20 +68,15 @@ function GraphSelection({ selectedId }: { selectedId: string | null }) {
     }
     if (selectedId && graph.hasNode(selectedId)) {
       const baseSize = graph.getNodeAttribute(selectedId, 'baseSize')
-      graph.mergeNodeAttributes(selectedId, { highlighted: true, size: baseSize * 1.45 })
+      graph.mergeNodeAttributes(selectedId, { highlighted: true, size: baseSize * 1.2 })
     }
     previousId.current = selectedId
     // Wait until the selected mobile layout has its final canvas height before
-    // asking Sigma to resize, render, and focus the node.
+    // asking Sigma to resize and render the highlighted node.
     let innerFrame = 0
     const outerFrame = requestAnimationFrame(() => {
       innerFrame = requestAnimationFrame(() => {
         sigma.refresh()
-        if (!selectedId) return
-        const display = sigma.getNodeDisplayData(selectedId)
-        if (display) {
-          sigma.getCamera().animate({ x: display.x, y: display.y, ratio: 0.32 }, { duration: 450 })
-        }
       })
     })
     return () => {
