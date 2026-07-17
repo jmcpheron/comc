@@ -113,3 +113,15 @@ export interface TimelineData {
   chronology_note: string
   events: TimelineEvent[]
 }
+
+export interface Persona {
+  alias: string
+  first_chapter: number
+}
+
+/** An identity with assumed masks (from pipeline/curated/aliases.yaml personas). */
+export interface PersonaRecord {
+  entityId: string
+  canonical: string
+  personas: Persona[]
+}

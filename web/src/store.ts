@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { DEFAULT_SPOILER, resolveBoundary, type SpoilerState } from './lib/spoiler'
 
 type Theme = 'light' | 'dark'
 
@@ -44,7 +45,10 @@ interface AppState {
   annotations: Annotation[]
   /** Selected entity (character/place) — used by graph/reader/timeline. */
   selectedEntityId: string | null
+  /** The reader's veil — how far into the novel the interface may reveal. */
+  spoiler: SpoilerState
   theme: Theme
+  setSpoiler: (spoiler: SpoilerState) => void
   setReadingPlace: (chapter: number, paragraph: number) => void
   setChapterCursor: (n: number) => void
   toggleBookmark: (bookmark: Omit<Bookmark, 'id' | 'createdAt'>) => void
@@ -63,6 +67,7 @@ const PLACE_KEY = 'comc.reading-place'
 const LEGACY_CURSOR_KEY = 'comc.cursor'
 const BOOKMARKS_KEY = 'comc.bookmarks'
 const ANNOTATIONS_KEY = 'comc.annotations'
+const SPOILER_KEY = 'comc.spoiler'
 
 function validChapter(value: unknown): value is number {
   return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= 117
@@ -83,6 +88,21 @@ function loadReadingPlace(): ReadingPlace {
   }
   const legacyChapter = Number(localStorage.getItem(LEGACY_CURSOR_KEY))
   return { chapter: validChapter(legacyChapter) ? legacyChapter : 1, paragraph: 0, updatedAt: Date.now() }
+}
+
+function loadSpoiler(): SpoilerState {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SPOILER_KEY) ?? 'null') as Partial<SpoilerState> | null
+    if (parsed && (parsed.mode === 'follow' || parsed.mode === 'fixed' || parsed.mode === 'off')) {
+      return {
+        mode: parsed.mode,
+        fixedChapter: validChapter(parsed.fixedChapter) ? parsed.fixedChapter : 1,
+      }
+    }
+  } catch {
+    // Malformed local state must never widen the veil — fall through to default.
+  }
+  return DEFAULT_SPOILER
 }
 
 function loadBookmarks(): Bookmark[] {
@@ -148,7 +168,13 @@ export const useApp = create<AppState>((set) => ({
   bookmarks: loadBookmarks(),
   annotations: loadAnnotations(),
   selectedEntityId: null,
+  spoiler: loadSpoiler(),
   theme: storedTheme,
+  setSpoiler: (spoiler) =>
+    set(() => {
+      localStorage.setItem(SPOILER_KEY, JSON.stringify(spoiler))
+      return { spoiler }
+    }),
   setReadingPlace: (chapter, paragraph) =>
     set((state) => {
       if (state.readingPlace.chapter === chapter && state.readingPlace.paragraph === paragraph) return state
@@ -236,3 +262,7 @@ export const useApp = create<AppState>((set) => ({
       return { theme }
     }),
 }))
+
+/** The chapter through which every view may reveal the story. */
+export const selectSpoilerChapter = (state: AppState): number =>
+  resolveBoundary(state.spoiler, state.readingPlace.chapter)

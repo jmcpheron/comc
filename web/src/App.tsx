@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useApp } from './store'
+import SpoilerDial from './views/SpoilerDial'
 
 export default function App() {
   const theme = useApp((s) => s.theme)
@@ -33,6 +34,7 @@ export default function App() {
             Intrigue <sup>soon</sup>
           </span>
         </nav>
+        <SpoilerDial />
         <button
           className="theme-toggle"
           onClick={toggleTheme}

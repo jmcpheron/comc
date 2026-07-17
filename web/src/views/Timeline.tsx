@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadTimeline } from '../lib/data'
-import { useApp } from '../store'
+import { selectSpoilerChapter, useApp } from '../store'
 import type { TimelineData, TimelineEvent } from '../types'
 
 const PHASES = [
@@ -74,31 +74,42 @@ export default function Timeline() {
   const [error, setError] = useState(false)
   const [phase, setPhase] = useState<PhaseId | 'all'>('all')
   const [participant, setParticipant] = useState<string | null>(null)
+  const spoilerMode = useApp((s) => s.spoiler.mode)
+  const boundary = useApp(selectSpoilerChapter)
+  const veiledMode = spoilerMode !== 'off'
 
   useEffect(() => {
     loadTimeline().then(setData).catch(() => setError(true))
   }, [])
 
-  const popularParticipants = useMemo(() => {
+  // Everything below reads the veiled chronology, so participant chips and
+  // phase counts cannot leak names or moments from beyond the boundary.
+  const chronicle = useMemo(() => {
     if (!data) return []
+    return veiledMode ? data.events.filter((event) => event.chapter <= boundary) : data.events
+  }, [data, veiledMode, boundary])
+  const beyondCount = data ? data.events.length - chronicle.length : 0
+
+  const popularParticipants = useMemo(() => {
     const counts = new Map<string, { id: string; name: string; count: number }>()
-    for (const event of data.events) {
+    for (const event of chronicle) {
       for (const person of event.participants) {
         const current = counts.get(person.id)
         counts.set(person.id, { ...person, count: (current?.count ?? 0) + 1 })
       }
     }
     return [...counts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 8)
-  }, [data])
+  }, [chronicle])
 
-  const visibleEvents = useMemo(() => {
-    if (!data) return []
-    return data.events.filter(
-      (event) =>
-        (phase === 'all' || event.phase === phase) &&
-        (!participant || event.participants.some((person) => person.id === participant)),
-    )
-  }, [data, participant, phase])
+  const visibleEvents = useMemo(
+    () =>
+      chronicle.filter(
+        (event) =>
+          (phase === 'all' || event.phase === phase) &&
+          (!participant || event.participants.some((person) => person.id === participant)),
+      ),
+    [chronicle, participant, phase],
+  )
 
   if (error) return <main className="load-error">The chronology could not be opened.</main>
   if (!data) return <main className="loading">Unrolling the years…</main>
@@ -113,7 +124,15 @@ export default function Timeline() {
         <p className="timeline-deck">
           Twenty-four years of imprisonment, reinvention, vengeance, and grace—anchored to the words of the book.
         </p>
-        <p className="spoiler-note">Complete chronology · contains major spoilers</p>
+        {veiledMode ? (
+          <p className="spoiler-note veiled">
+            Through Chapter {boundary}
+            {beyondCount > 0 &&
+              ` · ${beyondCount} ${beyondCount === 1 ? 'moment lies' : 'moments lie'} beyond your bookmark`}
+          </p>
+        ) : (
+          <p className="spoiler-note">Complete chronology · contains major spoilers</p>
+        )}
       </header>
 
       <div className="year-ruler" aria-hidden="true">
@@ -125,10 +144,10 @@ export default function Timeline() {
       <nav className="phase-filter" aria-label="Timeline periods">
         <button className={phase === 'all' ? 'active' : ''} type="button" onClick={() => setPhase('all')}>
           <strong>All years</strong>
-          <span>{data.events.length} moments</span>
+          <span>{chronicle.length} moments</span>
         </button>
         {PHASES.map((item) => {
-          const count = data.events.filter((event) => event.phase === item.id).length
+          const count = chronicle.filter((event) => event.phase === item.id).length
           return (
             <button
               className={phase === item.id ? 'active' : ''}

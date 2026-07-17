@@ -4,6 +4,7 @@ import type {
   GraphData,
   ImageDescriptions,
   ImageHotspots,
+  PersonaRecord,
   TimelineData,
   TocEntry,
 } from '../types'
@@ -75,4 +76,12 @@ let timelinePromise: Promise<TimelineData> | undefined
 export function loadTimeline(): Promise<TimelineData> {
   timelinePromise ??= fetchJson<TimelineData>('timeline/events.json')
   return timelinePromise
+}
+
+let personasPromise: Promise<PersonaRecord[]> | undefined
+export function loadPersonas(): Promise<PersonaRecord[]> {
+  // Intrigue data ships separately from the graph — its absence only means
+  // alias chips cannot be persona-gated, so degrade to an empty list.
+  personasPromise ??= fetchJson<PersonaRecord[]>('intrigue/personas.json').catch(() => [])
+  return personasPromise
 }
