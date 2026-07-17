@@ -6,7 +6,8 @@ import type { TocEntry } from '../types'
 
 export default function TitlePage() {
   const [toc, setToc] = useState<TocEntry[] | null>(null)
-  const cursor = useApp((s) => s.chapterCursor)
+  const readingPlace = useApp((s) => s.readingPlace)
+  const cursor = readingPlace.chapter
 
   useEffect(() => {
     loadToc().then(setToc).catch(console.error)
@@ -33,7 +34,7 @@ export default function TitlePage() {
         “All human wisdom is summed up in these two words — <i>wait</i> and <i>hope</i>.”
       </p>
       <p style={{ marginTop: '1.8rem' }}>
-        <Link className="resume" to={`/read/${cursor}`}>
+        <Link className="resume" to={`/read/${cursor}?p=${readingPlace.paragraph}`}>
           {cursor > 1 ? `Resume — Chapter ${cursor}` : 'Begin reading'}
         </Link>
       </p>

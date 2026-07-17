@@ -6,7 +6,8 @@ export default function App() {
   const theme = useApp((s) => s.theme)
   const toggleTheme = useApp((s) => s.toggleTheme)
   const { pathname } = useLocation()
-  const cursor = useApp((s) => s.chapterCursor)
+  const readingPlace = useApp((s) => s.readingPlace)
+  const readHref = `/read/${readingPlace.chapter}?p=${readingPlace.paragraph}`
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -19,7 +20,7 @@ export default function App() {
           Monte <em>Cristo</em>
         </Link>
         <nav>
-          <Link to={`/read/${cursor}`} className={`tab${pathname.startsWith('/read') ? ' active' : ''}`}>
+          <Link to={readHref} className={`tab${pathname.startsWith('/read') ? ' active' : ''}`}>
             Read
           </Link>
           <Link to="/graph" className={`tab${pathname.startsWith('/graph') ? ' active' : ''}`}>

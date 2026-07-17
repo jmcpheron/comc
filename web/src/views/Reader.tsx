@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { imageUrl, loadChapter, loadImageDescriptions, loadMentions, loadToc } from '../lib/data'
 import { useApp } from '../store'
 import type { Chapter, ImageDescriptions, Mention, TocEntry } from '../types'
@@ -28,11 +28,23 @@ function decorate(html: string, mentions: Mention[]): string {
   return out
 }
 
+function textExcerpt(html: string): string {
+  const element = document.createElement('div')
+  element.innerHTML = html
+  const text = (element.textContent ?? '').replace(/\s+/g, ' ').trim()
+  return text.length > 96 ? `${text.slice(0, 93).trimEnd()}…` : text
+}
+
 export default function Reader() {
   const { n: nParam } = useParams()
   const n = Number(nParam)
   const navigate = useNavigate()
-  const setChapterCursor = useApp((s) => s.setChapterCursor)
+  const [searchParams] = useSearchParams()
+  const paragraphParam = searchParams.get('p')
+  const setReadingPlace = useApp((s) => s.setReadingPlace)
+  const bookmarks = useApp((s) => s.bookmarks)
+  const toggleBookmark = useApp((s) => s.toggleBookmark)
+  const removeBookmark = useApp((s) => s.removeBookmark)
 
   const [chapter, setChapter] = useState<Chapter | null>(null)
   const [mentions, setMentions] = useState<Mention[]>([])
@@ -40,6 +52,8 @@ export default function Reader() {
   const [toc, setToc] = useState<TocEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [currentParagraph, setCurrentParagraph] = useState(0)
+  const restoringRef = useRef(false)
   const selectEntity = useApp((s) => s.selectEntity)
 
   useEffect(() => {
@@ -61,19 +75,78 @@ export default function Reader() {
         if (cancelled) return
         setChapter(ch)
         setMentions(men.mentions)
-        setChapterCursor(n)
-        window.scrollTo({ top: 0 })
       })
       .catch(() => !cancelled && setError('Could not load this chapter.'))
     return () => {
       cancelled = true
     }
-  }, [n, setChapterCursor])
+  }, [n])
+
+  // Restore a bookmark/query target, or the locally saved position when resuming.
+  useEffect(() => {
+    if (!chapter) return
+    const requested = Number(paragraphParam)
+    const hasRequested = paragraphParam !== null && Number.isInteger(requested) && requested >= 0
+    const saved = useApp.getState().readingPlace
+    const target = Math.min(
+      hasRequested ? requested : saved.chapter === n ? saved.paragraph : 0,
+      Math.max(chapter.paragraphs.length - 1, 0),
+    )
+    setCurrentParagraph(target)
+    setReadingPlace(n, target)
+    restoringRef.current = true
+
+    const restoreScroll = () => {
+      const paragraph = document.getElementById(`paragraph-${target}`)
+      if (target === 0 && !hasRequested) window.scrollTo({ top: 0 })
+      else paragraph?.scrollIntoView({ block: 'start' })
+    }
+    const frame = requestAnimationFrame(restoreScroll)
+    // Web fonts and lazy engravings can change the page height just after render.
+    // A settled pass keeps the requested paragraph anchored after that reflow.
+    const timer = window.setTimeout(() => {
+      restoreScroll()
+      window.setTimeout(() => {
+        restoringRef.current = false
+      }, 120)
+    }, 320)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [chapter, n, paragraphParam, setReadingPlace])
+
+  // Record the paragraph nearest the upper reading zone as the reader scrolls.
+  useEffect(() => {
+    if (!chapter || drawerOpen) return
+    let frame = 0
+    const updatePosition = () => {
+      frame = 0
+      if (restoringRef.current) return
+      const paragraphs = [...document.querySelectorAll<HTMLElement>('[data-reader-paragraph]')]
+      const readingLine = Math.min(window.innerHeight * 0.32, 240)
+      let visible = 0
+      for (const paragraph of paragraphs) {
+        if (paragraph.getBoundingClientRect().top <= readingLine) visible = Number(paragraph.dataset.paragraph)
+        else break
+      }
+      setCurrentParagraph((current) => (current === visible ? current : visible))
+      setReadingPlace(n, visible)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updatePosition)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [chapter, drawerOpen, n, setReadingPlace])
 
   // ← / → keyboard chapter navigation
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return
       if (e.key === 'ArrowLeft' && n > 1) navigate(`/read/${n - 1}`)
       if (e.key === 'ArrowRight' && n < 117) navigate(`/read/${n + 1}`)
     }
@@ -102,22 +175,54 @@ export default function Reader() {
     const mark = (e.target as HTMLElement).closest('mark.mention')
     const eid = mark?.getAttribute('data-eid')
     if (eid) {
+      const paragraph = Number(mark?.closest<HTMLElement>('[data-reader-paragraph]')?.dataset.paragraph ?? currentParagraph)
+      setReadingPlace(n, paragraph)
       selectEntity(eid)
       navigate('/graph')
     }
   }
 
+  const bookmarkCurrentPlace = () => {
+    if (!chapter) return
+    toggleBookmark({
+      chapter: n,
+      paragraph: currentParagraph,
+      chapterTitle: chapter.title,
+      excerpt: textExcerpt(chapter.paragraphs[currentParagraph] ?? ''),
+    })
+  }
+
+  const bookmarkedParagraphs = useMemo(
+    () => new Set(bookmarks.filter((bookmark) => bookmark.chapter === n).map((bookmark) => bookmark.paragraph)),
+    [bookmarks, n],
+  )
+  const currentIsBookmarked = bookmarkedParagraphs.has(currentParagraph)
+  const progress = chapter ? Math.round(((currentParagraph + 1) / chapter.paragraphs.length) * 100) : 0
+
   if (error) return <main className="load-error">{error}</main>
 
   return (
     <main className="reader">
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
-        <button className="drawer-btn" onClick={() => setDrawerOpen(true)}>
-          ☰ Contents
+      <div className="reader-toolbar">
+        <button className="drawer-btn" type="button" onClick={() => setDrawerOpen(true)}>
+          <span aria-hidden="true">☰</span> Contents
+          {bookmarks.length > 0 && <span className="bookmark-count">{bookmarks.length}</span>}
         </button>
-        <span style={{ color: 'var(--ink-soft)', fontSize: '0.85rem', fontStyle: 'italic' }}>
-          {chapter?.volume}
-        </span>
+        <div className="reading-progress" aria-label={`${progress}% through this chapter`}>
+          <span>{chapter?.volume}</span>
+          {chapter && <strong>{progress}% · ¶ {currentParagraph + 1}</strong>}
+        </div>
+        <button
+          className={`bookmark-btn${currentIsBookmarked ? ' active' : ''}`}
+          type="button"
+          onClick={bookmarkCurrentPlace}
+          disabled={!chapter}
+          aria-pressed={currentIsBookmarked}
+          title={currentIsBookmarked ? 'Remove bookmark here' : 'Bookmark this place'}
+        >
+          <span aria-hidden="true">{currentIsBookmarked ? '◆' : '◇'}</span>
+          <span className="bookmark-label">{currentIsBookmarked ? 'Saved' : 'Bookmark'}</span>
+        </button>
       </div>
 
       {!chapter && <p className="loading">Setting the type…</p>}
@@ -139,7 +244,14 @@ export default function Reader() {
             {decorated.map((html, i) => (
               // Paragraph HTML is generated by our own pipeline from the
               // Gutenberg source and restricted to <i>/<b>/<br>/<mark> tags.
-              <div key={i}>
+              <div
+                key={i}
+                id={`paragraph-${i}`}
+                data-reader-paragraph
+                data-paragraph={i}
+                className={bookmarkedParagraphs.has(i) ? 'bookmarked-paragraph' : undefined}
+              >
+                {bookmarkedParagraphs.has(i) && <span className="bookmark-marker" aria-label="Bookmarked paragraph">◆</span>}
                 <p dangerouslySetInnerHTML={{ __html: html }} />
                 {chapter.figures
                   .filter((f) => f.afterPara === i)
@@ -173,7 +285,15 @@ export default function Reader() {
         </>
       )}
 
-      {drawerOpen && toc && <TocDrawer toc={toc} current={n} onClose={() => setDrawerOpen(false)} />}
+      {drawerOpen && toc && (
+        <TocDrawer
+          toc={toc}
+          current={n}
+          bookmarks={bookmarks}
+          onRemoveBookmark={removeBookmark}
+          onClose={() => setDrawerOpen(false)}
+        />
+      )}
     </main>
   )
 }
