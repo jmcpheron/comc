@@ -23,6 +23,23 @@ export interface Chapter {
 /** LLM-generated engraving descriptions, keyed by figure id. */
 export type ImageDescriptions = Record<string, string>
 
+export interface ImageHotspot {
+  id: string
+  label: string
+  kind: 'person' | 'object' | 'location' | 'detail'
+  entityId: string | null
+  description: string
+  box: {
+    x: number
+    y: number
+    width: number
+    height: number
+  }
+}
+
+/** Build-time vision annotations, keyed by figure id. */
+export type ImageHotspots = Record<string, ImageHotspot[]>
+
 export interface GraphEntity {
   id: string
   name: string

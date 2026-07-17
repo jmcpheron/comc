@@ -1,15 +1,85 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { imageUrl, loadChapter, loadImageDescriptions, loadMentions, loadToc } from '../lib/data'
+import { imageUrl, loadChapter, loadImageDescriptions, loadImageHotspots, loadMentions, loadToc } from '../lib/data'
 import { useApp } from '../store'
-import type { Chapter, ImageDescriptions, Mention, TocEntry } from '../types'
+import type { Chapter, ImageDescriptions, ImageHotspot, ImageHotspots, Mention, TocEntry } from '../types'
 import TocDrawer from './TocDrawer'
 
-function Engraving({ id, caption }: { id: string; caption?: string }) {
+interface EngravingProps {
+  id: string
+  caption?: string
+  hotspots: ImageHotspot[]
+  onOpenEntity: (entityId: string) => void
+}
+
+function Engraving({ id, caption, hotspots, onOpenEntity }: EngravingProps) {
+  const [exploring, setExploring] = useState(false)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const active = hotspots.find((hotspot) => hotspot.id === activeId) ?? null
+
+  const toggleExploring = () => {
+    setExploring((open) => {
+      if (open) setActiveId(null)
+      return !open
+    })
+  }
+
   return (
     <figure className="engraving">
-      <img src={imageUrl(id)} loading="lazy" alt={caption ?? 'Engraving'} />
+      <div className={`engraving-image-wrap${exploring ? ' exploring' : ''}`}>
+        <img src={imageUrl(id)} loading="lazy" alt={caption ?? 'Engraving'} />
+        {exploring && hotspots.map((hotspot, index) => (
+          <span className="image-hotspot-region" key={hotspot.id}>
+            <span
+              className={`image-hotspot-box${activeId === hotspot.id ? ' active' : ''}`}
+              style={{
+                left: `${hotspot.box.x * 100}%`,
+                top: `${hotspot.box.y * 100}%`,
+                width: `${hotspot.box.width * 100}%`,
+                height: `${hotspot.box.height * 100}%`,
+              }}
+              aria-hidden="true"
+            />
+            <button
+              className={`image-hotspot${activeId === hotspot.id ? ' active' : ''}`}
+              type="button"
+              style={{
+                left: `${(hotspot.box.x + hotspot.box.width / 2) * 100}%`,
+                top: `${(hotspot.box.y + hotspot.box.height / 2) * 100}%`,
+              }}
+              onClick={() => setActiveId(hotspot.id)}
+              aria-label={`${index + 1}. ${hotspot.label}`}
+              aria-pressed={activeId === hotspot.id}
+            >
+              {index + 1}
+            </button>
+          </span>
+        ))}
+      </div>
       {caption && <figcaption>{caption}</figcaption>}
+      {hotspots.length > 0 && (
+        <button
+          className={`engraving-explore${exploring ? ' active' : ''}`}
+          type="button"
+          onClick={toggleExploring}
+          aria-expanded={exploring}
+        >
+          <span aria-hidden="true">⌖</span>
+          {exploring ? 'Close illustration guide' : `Explore ${hotspots.length} details`}
+        </button>
+      )}
+      {exploring && active && (
+        <aside className="hotspot-card" aria-live="polite">
+          <p className="kicker">{active.kind}</p>
+          <h4>{active.label}</h4>
+          <p>{active.description}</p>
+          {active.entityId && (
+            <button type="button" onClick={() => onOpenEntity(active.entityId!)}>
+              Trace in the graph <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </aside>
+      )}
     </figure>
   )
 }
@@ -49,6 +119,7 @@ export default function Reader() {
   const [chapter, setChapter] = useState<Chapter | null>(null)
   const [mentions, setMentions] = useState<Mention[]>([])
   const [descriptions, setDescriptions] = useState<ImageDescriptions>({})
+  const [imageHotspots, setImageHotspots] = useState<ImageHotspots>({})
   const [toc, setToc] = useState<TocEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -60,6 +131,7 @@ export default function Reader() {
   useEffect(() => {
     loadToc().then(setToc).catch(console.error)
     loadImageDescriptions().then(setDescriptions)
+    loadImageHotspots().then(setImageHotspots)
   }, [])
 
   useEffect(() => {
@@ -193,6 +265,12 @@ export default function Reader() {
     })
   }
 
+  const openImageEntity = (entityId: string, paragraph: number) => {
+    setReadingPlace(n, Math.max(paragraph, 0))
+    selectEntity(entityId)
+    navigate('/graph')
+  }
+
   const openDrawer = () => {
     drawerOpenRef.current = true
     setDrawerOpen(true)
@@ -252,7 +330,13 @@ export default function Reader() {
             {chapter.figures
               .filter((f) => f.afterPara < 0)
               .map((f) => (
-                <Engraving key={f.id} id={f.id} caption={descriptions[f.id]} />
+                <Engraving
+                  key={f.id}
+                  id={f.id}
+                  caption={descriptions[f.id]}
+                  hotspots={imageHotspots[f.id] ?? []}
+                  onOpenEntity={(entityId) => openImageEntity(entityId, 0)}
+                />
               ))}
             {decorated.map((html, i) => (
               // Paragraph HTML is generated by our own pipeline from the
@@ -269,7 +353,13 @@ export default function Reader() {
                 {chapter.figures
                   .filter((f) => f.afterPara === i)
                   .map((f) => (
-                    <Engraving key={f.id} id={f.id} caption={descriptions[f.id]} />
+                    <Engraving
+                      key={f.id}
+                      id={f.id}
+                      caption={descriptions[f.id]}
+                      hotspots={imageHotspots[f.id] ?? []}
+                      onOpenEntity={(entityId) => openImageEntity(entityId, i)}
+                    />
                   ))}
               </div>
             ))}
