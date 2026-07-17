@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# GraphRAG intermediates (cache is precious locally — never commit, never delete casually)
+pipeline/graphrag/input/
+pipeline/graphrag/output/
+pipeline/graphrag/cache/
+pipeline/graphrag/logs/
+
+# Node
+node_modules/
+web/dist/
+
+# Local verification artifacts
+.playwright-mcp/
+*.png
+!web/public/**/*.png
