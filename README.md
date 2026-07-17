@@ -5,6 +5,13 @@ An interface for exploring Alexandre Dumas's *The Count of Monte Cristo*: a
 relationship graph, a chapter reader, a story timeline (1815–1839), and an
 intrigue layer tracking aliases and who-knows-what-when.
 
+Everything sits behind **the reader's veil**: a masthead dial sets the chapter
+you have read through (following your bookmark by default), and the graph,
+timeline, search, and entity cards reveal only what the story has introduced
+by that point — down to Dantès's aliases, which stay hidden until each mask is
+first worn ("5 masks yet unworn"). Whole-book portraits blur behind an
+explicit reveal until a figure's arc lies fully behind you.
+
 ## Layout
 
 - `text/comc.html` — source of truth: the Project Gutenberg HTML of the novel. Never edited.
@@ -26,6 +33,8 @@ make images            # Download/optimize the 449 public-domain engravings
 make describe          # Build-time vision captions
 make map-images        # Build-time clickable regions linked to graph entities
 make timeline          # Validate chronology and emit source-backed timeline JSON
+make merge             # Triage report for curated/aliases.yaml identity merges
+make export            # Graph/mentions JSON + hotspot id repair + personas
 ```
 
 Image annotations are generated offline with a story-grounded vision pass into
