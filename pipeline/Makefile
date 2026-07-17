@@ -21,7 +21,7 @@ merge:
 	@echo "Phase 2: alias merge (not yet wired)"
 
 export:
-	@echo "Phase 2: parquet -> web JSON (not yet wired)"
+	uv run python comc_pipeline/export_web.py
 
 timeline:
 	@echo "Phase 3: timeline extraction (not yet wired)"

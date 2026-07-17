@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import App from './App'
 import TitlePage from './views/TitlePage'
 import Reader from './views/Reader'
+import GraphView from './views/GraphView'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -13,6 +14,7 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<App />}>
           <Route index element={<TitlePage />} />
           <Route path="read/:n" element={<Reader />} />
+          <Route path="graph" element={<GraphView />} />
         </Route>
       </Routes>
     </HashRouter>

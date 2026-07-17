@@ -5,7 +5,7 @@ import { useApp } from './store'
 export default function App() {
   const theme = useApp((s) => s.theme)
   const toggleTheme = useApp((s) => s.toggleTheme)
-  const reading = useLocation().pathname.startsWith('/read')
+  const { pathname } = useLocation()
   const cursor = useApp((s) => s.chapterCursor)
 
   useEffect(() => {
@@ -19,10 +19,13 @@ export default function App() {
           Monte <em>Cristo</em>
         </Link>
         <nav>
-          <Link to={`/read/${cursor}`} className={`tab${reading ? ' active' : ''}`}>
+          <Link to={`/read/${cursor}`} className={`tab${pathname.startsWith('/read') ? ' active' : ''}`}>
             Read
           </Link>
-          {['Graph', 'Timeline', 'Intrigue'].map((name) => (
+          <Link to="/graph" className={`tab${pathname.startsWith('/graph') ? ' active' : ''}`}>
+            Graph
+          </Link>
+          {['Timeline', 'Intrigue'].map((name) => (
             <span key={name} className="tab soon" title="Forthcoming">
               {name} <sup>soon</sup>
             </span>

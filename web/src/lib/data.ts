@@ -1,4 +1,4 @@
-import type { Chapter, TocEntry } from '../types'
+import type { Chapter, GraphData, TocEntry } from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -12,6 +12,15 @@ let tocPromise: Promise<TocEntry[]> | undefined
 export function loadToc(): Promise<TocEntry[]> {
   tocPromise ??= fetchJson<TocEntry[]>('book/toc.json')
   return tocPromise
+}
+
+let graphPromise: Promise<GraphData> | undefined
+export function loadGraph(): Promise<GraphData> {
+  graphPromise ??= Promise.all([
+    fetchJson<GraphData['entities']>('graph/entities.json'),
+    fetchJson<GraphData['relationships']>('graph/relationships.json'),
+  ]).then(([entities, relationships]) => ({ entities, relationships }))
+  return graphPromise
 }
 
 const chapterCache = new Map<number, Promise<Chapter>>()
