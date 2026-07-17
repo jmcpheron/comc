@@ -4,6 +4,18 @@ import { imageUrl, loadChapter, loadImageDescriptions, loadImageHotspots, loadMe
 import { useApp } from '../store'
 import type { Chapter, ImageDescriptions, ImageHotspot, ImageHotspots, Mention, TocEntry } from '../types'
 import TocDrawer from './TocDrawer'
+import AnnotationPanel from './AnnotationPanel'
+import SelectionAffordance from './SelectionAffordance'
+import {
+  anchorFromSelection,
+  caretOffsetFromPoint,
+  paragraphElement,
+  rangeFor,
+  supportsHighlights,
+  textRange,
+  type Anchor,
+} from '../lib/annotate'
+import { decodeShare, sharedToAnnotation } from '../lib/share'
 
 interface EngravingProps {
   id: string
@@ -115,6 +127,10 @@ export default function Reader() {
   const bookmarks = useApp((s) => s.bookmarks)
   const toggleBookmark = useApp((s) => s.toggleBookmark)
   const removeBookmark = useApp((s) => s.removeBookmark)
+  const annotations = useApp((s) => s.annotations)
+  const addAnnotation = useApp((s) => s.addAnnotation)
+  const updateAnnotationNote = useApp((s) => s.updateAnnotationNote)
+  const removeAnnotation = useApp((s) => s.removeAnnotation)
 
   const [chapter, setChapter] = useState<Chapter | null>(null)
   const [mentions, setMentions] = useState<Mention[]>([])
@@ -127,6 +143,26 @@ export default function Reader() {
   const restoringRef = useRef(false)
   const drawerOpenRef = useRef(false)
   const selectEntity = useApp((s) => s.selectEntity)
+
+  // ── Annotations ──
+  const [pending, setPending] = useState<Anchor | null>(null)
+  const [affordanceRect, setAffordanceRect] = useState<{ left: number; top: number } | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const [autoFocusNote, setAutoFocusNote] = useState(false)
+  const [orphanedIds, setOrphanedIds] = useState<ReadonlySet<string>>(new Set())
+  const [sharedDismissed, setSharedDismissed] = useState(false)
+  const [, setSearchParams] = useSearchParams()
+
+  const chapterAnnotations = useMemo(
+    () => annotations.filter((a) => a.chapter === n),
+    [annotations, n],
+  )
+  const sharedAnnotation = useMemo(() => {
+    const hl = searchParams.get('hl')
+    if (!hl || sharedDismissed) return null
+    const decoded = decodeShare(hl)
+    return decoded && decoded.c === n ? sharedToAnnotation(decoded) : null
+  }, [searchParams, n, sharedDismissed])
 
   useEffect(() => {
     loadToc().then(setToc).catch(console.error)
@@ -158,8 +194,12 @@ export default function Reader() {
   // Restore a bookmark/query target, or the locally saved position when resuming.
   useEffect(() => {
     if (!chapter) return
-    const requested = Number(paragraphParam)
-    const hasRequested = paragraphParam !== null && Number.isInteger(requested) && requested >= 0
+    // a shared highlight (no explicit ?p=) scrolls to its paragraph
+    const sharedTarget = paragraphParam === null ? sharedAnnotation?.paragraph : undefined
+    const requested = sharedTarget ?? Number(paragraphParam)
+    const hasRequested =
+      sharedTarget !== undefined ||
+      (paragraphParam !== null && Number.isInteger(requested) && requested >= 0)
     const saved = useApp.getState().readingPlace
     const target = Math.min(
       hasRequested ? requested : saved.chapter === n ? saved.paragraph : 0,
@@ -187,7 +227,7 @@ export default function Reader() {
       cancelAnimationFrame(frame)
       window.clearTimeout(timer)
     }
-  }, [chapter, n, paragraphParam, setReadingPlace])
+  }, [chapter, n, paragraphParam, setReadingPlace, sharedAnnotation])
 
   // Record the paragraph nearest the upper reading zone as the reader scrolls.
   useEffect(() => {
@@ -227,6 +267,57 @@ export default function Reader() {
     return () => window.removeEventListener('keydown', onKey)
   }, [n, navigate])
 
+  // Track live text selections in the prose → pending anchor + affordance.
+  useEffect(() => {
+    if (!chapter) return
+    let frame = 0
+    const evaluate = () => {
+      frame = 0
+      const sel = window.getSelection()
+      const anchor = sel && anchorFromSelection(sel, n)
+      if (anchor && sel) {
+        const rects = sel.getRangeAt(0).getClientRects()
+        const last = rects[rects.length - 1]
+        if (last) {
+          setPending(anchor)
+          setAffordanceRect({
+            left: Math.min(Math.max(last.right + 8, 12), window.innerWidth - 130),
+            top: Math.max(last.top - 8, 60),
+          })
+          return
+        }
+      }
+      setPending(null)
+      setAffordanceRect(null)
+    }
+    const onChange = () => {
+      if (!frame) frame = requestAnimationFrame(evaluate)
+    }
+    document.addEventListener('selectionchange', onChange)
+    return () => {
+      document.removeEventListener('selectionchange', onChange)
+      if (frame) cancelAnimationFrame(frame)
+      setPending(null)
+      setAffordanceRect(null)
+    }
+  }, [chapter, n])
+
+  // Escape: dismiss the affordance, then the panel.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (pending) {
+        window.getSelection()?.removeAllRanges()
+        setPending(null)
+        setAffordanceRect(null)
+      } else if (activeId) {
+        setActiveId(null)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [pending, activeId])
+
   const prev = useMemo(() => toc?.find((e) => e.n === n - 1), [toc, n])
   const next = useMemo(() => toc?.find((e) => e.n === n + 1), [toc, n])
 
@@ -238,13 +329,70 @@ export default function Reader() {
       list.push(m)
       byPara.set(m.para, list)
     }
+    // Stable {__html} object identities matter: React 19 diffs
+    // dangerouslySetInnerHTML by object identity and re-sets innerHTML when it
+    // changes — inline objects would rewrite every paragraph's DOM on every
+    // render, destroying live selections and Highlight ranges.
     return chapter.paragraphs.map((html, i) => {
       const ms = byPara.get(i)
-      return ms ? decorate(html, ms) : html
+      return { __html: ms ? decorate(html, ms) : html }
     })
   }, [chapter, mentions])
 
+  // Paint annotations with the CSS Custom Highlight API. Depends on
+  // `decorated`: when mentions arrive the <p> innerHTML is rewritten, which
+  // destroys the text nodes existing Ranges point at — this rebuilds them.
+  useEffect(() => {
+    if (!chapter || !supportsHighlights()) return
+    const own = new Highlight()
+    const active = new Highlight()
+    active.priority = 1
+    const orphans = new Set<string>()
+    for (const a of chapterAnnotations) {
+      const r = rangeFor(a)
+      if (!r) {
+        orphans.add(a.id)
+        continue
+      }
+      ;(a.id === activeId ? active : own).add(r)
+    }
+    const shared = new Highlight()
+    if (sharedAnnotation) {
+      const p = paragraphElement(sharedAnnotation.paragraph)
+      const text = p?.textContent ?? ''
+      // shared quotes may be truncated → verify by prefix, else re-find
+      let range: Range | null = null
+      if (p && text.slice(sharedAnnotation.start, sharedAnnotation.end).startsWith(sharedAnnotation.quote.slice(0, 40))) {
+        range = textRange(p, sharedAnnotation.start, sharedAnnotation.end)
+      } else if (p) {
+        const at = text.indexOf(sharedAnnotation.quote)
+        if (at !== -1) range = textRange(p, at, at + sharedAnnotation.quote.length)
+      }
+      if (range) shared.add(range)
+    }
+    const pendingHl = new Highlight()
+    if (pending) {
+      const p = paragraphElement(pending.paragraph)
+      const r = p && textRange(p, pending.start, pending.end)
+      if (r) pendingHl.add(r)
+    }
+    setOrphanedIds((prev) =>
+      prev.size === orphans.size && [...orphans].every((id) => prev.has(id)) ? prev : orphans,
+    )
+    CSS.highlights.set('annotation', own)
+    CSS.highlights.set('annotation-active', active)
+    CSS.highlights.set('annotation-shared', shared)
+    CSS.highlights.set('annotation-pending', pendingHl)
+    return () => {
+      for (const key of ['annotation', 'annotation-active', 'annotation-shared', 'annotation-pending']) {
+        CSS.highlights.delete(key)
+      }
+    }
+  }, [chapter, decorated, chapterAnnotations, activeId, sharedAnnotation, pending])
+
   const onProseClick = (e: React.MouseEvent) => {
+    // a drag-selection that ends on a mention must not navigate away
+    if (!window.getSelection()?.isCollapsed) return
     const mark = (e.target as HTMLElement).closest('mark.mention')
     const eid = mark?.getAttribute('data-eid')
     if (eid) {
@@ -252,7 +400,58 @@ export default function Reader() {
       setReadingPlace(n, paragraph)
       selectEntity(eid)
       navigate('/graph')
+      return
     }
+    // hit-test annotation highlights (no DOM elements to click — resolve by caret)
+    const wrapper = (e.target as HTMLElement).closest<HTMLElement>('[data-reader-paragraph]')
+    const para = Number(wrapper?.dataset.paragraph)
+    if (!Number.isInteger(para)) return
+    const paraP = paragraphElement(para)
+    if (!paraP) return
+    const offset = caretOffsetFromPoint(paraP, e.clientX, e.clientY)
+    if (offset === null) return
+    const hit = chapterAnnotations
+      .filter((a) => a.paragraph === para && a.start <= offset && offset < a.end)
+      .sort((a, b) => a.end - a.start - (b.end - b.start))[0] // smallest wins
+    if (hit) {
+      setActiveId(hit.id)
+      setAutoFocusNote(false)
+    }
+  }
+
+  const createAnnotation = () => {
+    if (!pending) return
+    const id = addAnnotation({ ...pending, note: '' })
+    window.getSelection()?.removeAllRanges()
+    setPending(null)
+    setAffordanceRect(null)
+    setActiveId(id)
+    setAutoFocusNote(true)
+  }
+
+  const saveSharedAnnotation = () => {
+    if (!sharedAnnotation) return
+    // re-slice the full quote from the live text when possible (shared quotes
+    // may be truncated for the URL)
+    const p = paragraphElement(sharedAnnotation.paragraph)
+    const text = p?.textContent ?? ''
+    const exact = text.slice(sharedAnnotation.start, sharedAnnotation.end)
+    const quote = exact.startsWith(sharedAnnotation.quote.slice(0, 40)) ? exact : sharedAnnotation.quote
+    const id = addAnnotation({
+      chapter: sharedAnnotation.chapter,
+      paragraph: sharedAnnotation.paragraph,
+      start: sharedAnnotation.start,
+      end: sharedAnnotation.end,
+      quote,
+      prefix: text.slice(Math.max(0, sharedAnnotation.start - 16), sharedAnnotation.start),
+      suffix: text.slice(sharedAnnotation.end, sharedAnnotation.end + 16),
+      note: sharedAnnotation.note,
+    })
+    setSearchParams((params) => {
+      params.delete('hl')
+      return params
+    }, { replace: true })
+    setActiveId(id)
   }
 
   const bookmarkCurrentPlace = () => {
@@ -282,6 +481,31 @@ export default function Reader() {
       drawerOpenRef.current = false
     })
   }
+
+  // Drawer deep-link: /read/:n?p=..&note=<id> opens the panel on that note.
+  const noteParam = searchParams.get('note')
+  useEffect(() => {
+    if (!chapter || !noteParam) return
+    if (chapterAnnotations.some((a) => a.id === noteParam)) {
+      setActiveId(noteParam)
+      setAutoFocusNote(false)
+    }
+  }, [chapter, noteParam, chapterAnnotations])
+
+  const annotatedParagraphs = useMemo(() => {
+    const map = new Map<number, Annotation[]>()
+    for (const a of chapterAnnotations) {
+      const list = map.get(a.paragraph) ?? []
+      list.push(a)
+      map.set(a.paragraph, list)
+    }
+    return map
+  }, [chapterAnnotations])
+
+  const activeAnnotation = useMemo(
+    () => chapterAnnotations.find((a) => a.id === activeId) ?? null,
+    [chapterAnnotations, activeId],
+  )
 
   const bookmarkedParagraphs = useMemo(
     () => new Set(bookmarks.filter((bookmark) => bookmark.chapter === n).map((bookmark) => bookmark.paragraph)),
@@ -326,6 +550,23 @@ export default function Reader() {
             <hr className="rule" />
           </header>
 
+          {sharedAnnotation && (
+            <div className="shared-banner">
+              <p>
+                Someone shared a highlighted passage with you
+                {sharedAnnotation.note ? ' — with a note' : ''}.
+              </p>
+              <div>
+                <button type="button" className="note-btn primary" onClick={saveSharedAnnotation}>
+                  Save to my notes
+                </button>
+                <button type="button" className="note-btn" onClick={() => setSharedDismissed(true)}>
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
           <section className="prose" onClick={onProseClick}>
             {chapter.figures
               .filter((f) => f.afterPara < 0)
@@ -338,7 +579,7 @@ export default function Reader() {
                   onOpenEntity={(entityId) => openImageEntity(entityId, 0)}
                 />
               ))}
-            {decorated.map((html, i) => (
+            {decorated.map((htmlProp, i) => (
               // Paragraph HTML is generated by our own pipeline from the
               // Gutenberg source and restricted to <i>/<b>/<br>/<mark> tags.
               <div
@@ -349,7 +590,21 @@ export default function Reader() {
                 className={bookmarkedParagraphs.has(i) ? 'bookmarked-paragraph' : undefined}
               >
                 {bookmarkedParagraphs.has(i) && <span className="bookmark-marker" aria-label="Bookmarked paragraph">◆</span>}
-                <p dangerouslySetInnerHTML={{ __html: html }} />
+                {annotatedParagraphs.has(i) && (
+                  <button
+                    type="button"
+                    className="annotation-marker"
+                    aria-label="Open notes for this paragraph"
+                    title="Notes here"
+                    onClick={() => {
+                      setActiveId(annotatedParagraphs.get(i)![0].id)
+                      setAutoFocusNote(false)
+                    }}
+                  >
+                    ✎
+                  </button>
+                )}
+                <p dangerouslySetInnerHTML={htmlProp} />
                 {chapter.figures
                   .filter((f) => f.afterPara === i)
                   .map((f) => (
@@ -386,6 +641,33 @@ export default function Reader() {
             )}
           </nav>
         </>
+      )}
+
+      {pending && affordanceRect && (
+        <SelectionAffordance rect={affordanceRect} onCreate={createAnnotation} />
+      )}
+
+      {activeAnnotation && (
+        <AnnotationPanel
+          annotation={activeAnnotation}
+          orphaned={orphanedIds.has(activeAnnotation.id)}
+          autoFocusNote={autoFocusNote}
+          onNoteChange={(note) => updateAnnotationNote(activeAnnotation.id, note)}
+          onDelete={() => {
+            removeAnnotation(activeAnnotation.id)
+            setActiveId(null)
+          }}
+          onClose={() => setActiveId(null)}
+        />
+      )}
+
+      {!activeAnnotation && sharedAnnotation && !drawerOpen && (
+        <AnnotationPanel
+          annotation={sharedAnnotation}
+          shared
+          onSaveShared={saveSharedAnnotation}
+          onClose={() => setSharedDismissed(true)}
+        />
       )}
 
       {drawerOpen && toc && (
