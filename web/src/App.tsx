@@ -26,11 +26,12 @@ export default function App() {
           <Link to="/graph" className={`tab${pathname.startsWith('/graph') ? ' active' : ''}`}>
             Graph
           </Link>
-          {['Timeline', 'Intrigue'].map((name) => (
-            <span key={name} className="tab soon" title="Forthcoming">
-              {name} <sup>soon</sup>
-            </span>
-          ))}
+          <Link to="/timeline" className={`tab${pathname.startsWith('/timeline') ? ' active' : ''}`}>
+            Timeline
+          </Link>
+          <span className="tab soon" title="Forthcoming">
+            Intrigue <sup>soon</sup>
+          </span>
         </nav>
         <button
           className="theme-toggle"

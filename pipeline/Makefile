@@ -39,7 +39,7 @@ test:
 	uv run python -m unittest discover -s tests
 
 timeline:
-	@echo "Phase 3: timeline extraction (not yet wired)"
+	uv run python -m comc_pipeline.build_timeline
 
 knowledge:
 	@echo "Phase 4: knowledge extraction (not yet wired)"

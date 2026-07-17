@@ -1,0 +1,342 @@
+chronology_note: >-
+  Dumas gives exact dates for several anchor scenes but compresses or contradicts
+  elapsed time elsewhere—most notably between the Paris episodes marked 1838 and
+  the final 5 September anniversary described as ten years after 1829. Approximate
+  labels preserve narrative order without claiming a precision the novel does not.
+
+events:
+  - id: pharaon-arrives
+    sort_date: 1815-02-24
+    date_label: 24 February 1815
+    precision: exact
+    phase: fall
+    kind: arrival
+    title: The Pharaon returns to Marseilles
+    summary: Edmond Dantès brings the Pharaon safely into port, poised to become its captain and marry Mercédès.
+    chapter: 1
+    paragraph: 0
+    entity_ids: [edmond-dantes, mercedes-150, m-morrel]
+
+  - id: denunciation-written
+    sort_date: 1815-02-26
+    date_label: Days later
+    precision: relative
+    phase: fall
+    kind: betrayal
+    title: A jealous conspiracy takes shape
+    summary: Danglars drafts an anonymous denunciation; Fernand ensures it reaches the authorities, while Caderousse fails to intervene.
+    chapter: 4
+    paragraph: 57
+    entity_ids: [danglars, fernand, caderousse, edmond-dantes]
+
+  - id: dantes-arrested
+    sort_date: 1815-02-28
+    date_label: 28 February 1815
+    precision: exact
+    phase: fall
+    kind: betrayal
+    title: Dantès is arrested at his betrothal feast
+    summary: The celebration at La Réserve ends when a magistrate arrests Edmond as a suspected Bonapartist agent.
+    chapter: 5
+    paragraph: 54
+    entity_ids: [edmond-dantes, mercedes-150, danglars, fernand]
+
+  - id: villefort-burns-letter
+    sort_date: 1815-02-28
+    date_label: That evening
+    precision: relative
+    phase: fall
+    kind: betrayal
+    title: Villefort chooses ambition
+    summary: Discovering that the incriminating letter is addressed to his own father, Villefort burns it and secretly consigns the innocent sailor to prison.
+    chapter: 7
+    paragraph: 88
+    entity_ids: [villefort, edmond-dantes, noirtier]
+
+  - id: waterloo
+    sort_date: 1815-06-18
+    date_label: 18 June 1815
+    precision: exact
+    phase: fall
+    kind: captivity
+    title: Waterloo closes the door
+    summary: Napoleon's defeat ends the Hundred Days. Morrel's petitions cease, and Dantès remains forgotten in the Château d’If.
+    chapter: 13
+    paragraph: 65
+    entity_ids: [edmond-dantes, m-morrel, villefort]
+
+  - id: prison-inspection
+    sort_date: 1816-07-30
+    date_label: 30 July 1816
+    precision: exact
+    phase: prison
+    kind: captivity
+    title: The inspector offers false hope
+    summary: A prison inspector records Dantès's plea but leaves Villefort's damning note unchallenged, prolonging the confinement.
+    chapter: 14
+    paragraph: 125
+    entity_ids: [edmond-dantes, villefort]
+
+  - id: faria-arrives
+    sort_date: 1819-01-01
+    date_label: Around 1819
+    precision: circa
+    phase: prison
+    kind: discovery
+    title: Abbé Faria breaks through
+    summary: After nearly four years alone, Dantès hears digging. The tunnel brings him a teacher, friend, and intellectual father.
+    chapter: 15
+    paragraph: 130
+    entity_ids: [edmond-dantes, abbe-faria-1350]
+
+  - id: faria-dies
+    sort_date: 1829-01-15
+    date_label: Early 1829
+    precision: approximate
+    phase: prison
+    kind: loss
+    title: Faria dies in captivity
+    summary: A final seizure kills the abbé after he has educated Edmond and entrusted him with the secret of the Spada treasure.
+    chapter: 19
+    paragraph: 47
+    entity_ids: [edmond-dantes, abbe-faria-1350]
+
+  - id: dantes-escapes
+    sort_date: 1829-01-16
+    date_label: That night
+    precision: relative
+    phase: rebirth
+    kind: escape
+    title: The dead man escapes
+    summary: Dantès takes Faria's place in the burial sack, is thrown into the sea, cuts himself free, and swims toward liberty.
+    chapter: 20
+    paragraph: 46
+    entity_ids: [edmond-dantes, abbe-faria-1350]
+
+  - id: treasure-found
+    sort_date: 1829-02-01
+    date_label: Soon after
+    precision: relative
+    phase: rebirth
+    kind: discovery
+    title: The Spada treasure is found
+    summary: On Monte Cristo, Edmond opens the hidden coffer of gold, jewels, and coin that will finance his reinvention.
+    chapter: 24
+    paragraph: 54
+    entity_ids: [edmond-dantes, abbe-faria-1350]
+
+  - id: caderousse-confesses
+    sort_date: 1829-05-01
+    date_label: Spring 1829
+    precision: approximate
+    phase: rebirth
+    kind: revelation
+    title: The past is accounted for
+    summary: Disguised as Abbé Busoni, Edmond hears Caderousse name Danglars as author of the denunciation and Fernand as the man who posted it.
+    chapter: 27
+    paragraph: 43
+    entity_ids: [edmond-dantes, caderousse, danglars, fernand, villefort, mercedes-150]
+
+  - id: morrel-extension
+    sort_date: 1829-06-05
+    date_label: 5 June 1829
+    precision: exact
+    phase: rebirth
+    kind: rescue
+    title: Thomson & French grants a reprieve
+    summary: In another disguise, Edmond buys Morrel's debts and extends the failing shipowner's obligations to September.
+    chapter: 29
+    paragraph: 120
+    entity_ids: [edmond-dantes, m-morrel]
+
+  - id: pharaon-restored
+    sort_date: 1829-09-05
+    date_label: 5 September 1829
+    precision: exact
+    phase: rebirth
+    kind: rescue
+    title: Morrel & Son is saved
+    summary: As Morrel faces ruin, his debts are paid and a perfect replacement for the lost Pharaon sails into Marseilles.
+    chapter: 30
+    paragraph: 138
+    entity_ids: [edmond-dantes, m-morrel, maximilian-morrel]
+
+  - id: peppino-pardoned
+    sort_date: 1838-02-23
+    date_label: Carnival, 1838
+    precision: approximate
+    phase: rome
+    kind: power
+    title: A pardon reveals the Count's reach
+    summary: Before Franz and Albert, Monte Cristo secures Peppino's last-minute pardon and displays his influence over Rome's hidden machinery.
+    chapter: 35
+    paragraph: 121
+    entity_ids: [franz, albert, count-of-monte-cristo]
+
+  - id: albert-rescued
+    sort_date: 1838-02-27
+    date_label: The last night of Carnival
+    precision: relative
+    phase: rome
+    kind: rescue
+    title: Monte Cristo frees Albert
+    summary: When Luigi Vampa kidnaps Albert for ransom, the Count enters the catacombs and obtains his release with a word.
+    chapter: 37
+    paragraph: 194
+    entity_ids: [albert, franz, count-of-monte-cristo]
+
+  - id: count-arrives-paris
+    sort_date: 1838-05-21
+    date_label: 21 May 1838
+    precision: exact
+    phase: paris
+    kind: arrival
+    title: Monte Cristo enters Paris society
+    summary: Precisely three months after his promise in Rome, the Count arrives for breakfast at Albert's home and meets the families tied to Edmond's past.
+    chapter: 39
+    paragraph: 0
+    entity_ids: [count-of-monte-cristo, albert, mercedes-150, fernand]
+
+  - id: auteuil-dinner
+    sort_date: 1838-07-01
+    date_label: Summer 1838
+    precision: approximate
+    phase: paris
+    kind: revelation
+    title: The garden at Auteuil gives up its secret
+    summary: At dinner, Monte Cristo recounts the discovery of an infant's skeleton, terrifying Villefort and Madame Danglars with their buried crime.
+    chapter: 63
+    paragraph: 101
+    entity_ids: [count-of-monte-cristo, villefort, madame-danglars]
+
+  - id: noirtier-confesses
+    sort_date: 1838-07-15
+    date_label: Later that summer
+    precision: relative
+    phase: paris
+    kind: revelation
+    title: Noirtier names himself
+    summary: A secret Bonapartist record reveals how Franz's father died; Noirtier admits he was the fatal duelist and prevents Valentine's marriage.
+    chapter: 75
+    paragraph: 99
+    entity_ids: [noirtier, franz, valentine, villefort]
+
+  - id: caderousse-dies
+    sort_date: 1838-08-01
+    date_label: Weeks later
+    precision: relative
+    phase: paris
+    kind: loss
+    title: Caderousse names his murderer
+    summary: After attempting to rob Monte Cristo, Caderousse is stabbed by Benedetto and dies after signing an accusation against him.
+    chapter: 83
+    paragraph: 27
+    entity_ids: [caderousse, count-of-monte-cristo, andrea]
+
+  - id: haydee-testifies
+    sort_date: 1838-08-15
+    date_label: Late summer 1838
+    precision: approximate
+    phase: paris
+    kind: reckoning
+    title: Haydée condemns Morcerf
+    summary: Before the Chamber of Peers, Haydée identifies Fernand as the officer who betrayed Ali Pasha and sold his wife and daughter.
+    chapter: 86
+    paragraph: 76
+    entity_ids: [haydee, fernand, count-of-monte-cristo, albert]
+
+  - id: duel-averted
+    sort_date: 1838-08-16
+    date_label: The following morning
+    precision: relative
+    phase: paris
+    kind: mercy
+    title: Albert lays down his challenge
+    summary: After Mercédès reveals Edmond's identity and the truth of Fernand's betrayal, Albert publicly apologizes instead of fighting the Count.
+    chapter: 90
+    paragraph: 148
+    entity_ids: [albert, mercedes-150, count-of-monte-cristo]
+
+  - id: fernand-dies
+    sort_date: 1838-08-16
+    date_label: That day
+    precision: relative
+    phase: paris
+    kind: loss
+    title: Fernand confronts Edmond Dantès
+    summary: Stripped of honor and abandoned by his family, Fernand recognizes Edmond beneath the Count's disguise and takes his own life.
+    chapter: 92
+    paragraph: 102
+    entity_ids: [fernand, count-of-monte-cristo, mercedes-150, albert]
+
+  - id: valentine-apparently-dies
+    sort_date: 1839-09-01
+    date_label: Before 5 September 1839
+    precision: approximate
+    phase: reckoning
+    kind: loss
+    title: Valentine appears to die
+    summary: Monte Cristo's protective plan is hidden even from Maximilian, who believes poison has taken Valentine from him.
+    chapter: 102
+    paragraph: 20
+    entity_ids: [valentine, maximilian-morrel, count-of-monte-cristo, madame-de-villefort]
+
+  - id: danglars-flees
+    sort_date: 1839-09-02
+    date_label: Soon after
+    precision: relative
+    phase: reckoning
+    kind: reckoning
+    title: Danglars abandons his bank
+    summary: Forced to honor enormous withdrawals, Danglars gathers the cash that remains, readies his passport, and prepares to flee Paris.
+    chapter: 104
+    paragraph: 162
+    entity_ids: [danglars, count-of-monte-cristo]
+
+  - id: benedetto-trial
+    sort_date: 1839-09-03
+    date_label: Days later
+    precision: relative
+    phase: reckoning
+    kind: revelation
+    title: Benedetto indicts his father
+    summary: At his murder trial, Benedetto announces that he is Villefort's son and recounts the night he was buried alive at Auteuil.
+    chapter: 110
+    paragraph: 42
+    entity_ids: [andrea, villefort, madame-danglars]
+
+  - id: villefort-ruined
+    sort_date: 1839-09-04
+    date_label: The same day
+    precision: relative
+    phase: reckoning
+    kind: loss
+    title: Vengeance exceeds its bounds
+    summary: Villefort finds his wife and young son dead. Faced with the cost of his design, Monte Cristo admits he has gone too far.
+    chapter: 111
+    paragraph: 64
+    entity_ids: [villefort, count-of-monte-cristo, madame-de-villefort]
+
+  - id: danglars-pardoned
+    sort_date: 1839-10-04
+    date_label: Early October 1839
+    precision: approximate
+    phase: reckoning
+    kind: mercy
+    title: Edmond pardons Danglars
+    summary: After forcing Danglars to understand the hunger suffered by Edmond's father, Monte Cristo reveals himself, forgives his last enemy, and lets him live.
+    chapter: 116
+    paragraph: 77
+    entity_ids: [danglars, edmond-dantes, count-of-monte-cristo]
+
+  - id: wait-and-hope
+    sort_date: 1839-10-05
+    date_label: 5 October, c. 1839
+    precision: approximate
+    phase: reckoning
+    kind: hope
+    title: Valentine returns; the Count departs
+    summary: On Monte Cristo, Maximilian is reunited with Valentine. Edmond sails away with Haydée, leaving the counsel to “wait and hope.”
+    chapter: 117
+    paragraph: 134
+    entity_ids: [maximilian-morrel, valentine, haydee, edmond-dantes]
