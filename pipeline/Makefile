@@ -1,4 +1,11 @@
-.PHONY: chapters index-sample index-full merge export timeline knowledge
+.PHONY: chapters index-sample index-full merge export timeline knowledge images describe
+
+# Engravings: download originals (cached), emit web webp, caption via vision
+images:
+	uv run python comc_pipeline/download_images.py
+
+describe:
+	uv run python -m comc_pipeline.describe_images
 
 # Stage 0: HTML -> reader JSON + graphrag input text
 chapters:

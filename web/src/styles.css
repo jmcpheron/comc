@@ -256,6 +256,15 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
 }
 .resume:hover { background: color-mix(in srgb, var(--crimson) 85%, var(--ink)); }
 
+.colophon {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
 /* ── Reader ── */
 .reader {
   max-width: 44rem;
@@ -309,7 +318,7 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   border-bottom-color: var(--crimson);
 }
 
-.prose p:first-of-type::first-letter {
+.prose > div:first-of-type > p::first-letter {
   font-family: var(--display);
   font-weight: 600;
   font-size: 3.6em;
@@ -317,6 +326,32 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   float: left;
   padding: 0.06em 0.12em 0 0;
   color: var(--crimson);
+}
+
+.engraving {
+  margin: 2.2rem auto;
+  max-width: 34rem;
+  text-align: center;
+}
+.engraving img {
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  padding: 0.5rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+[data-theme='dark'] .engraving img {
+  /* aged-plate treatment so the white scans don't glare at night */
+  filter: sepia(0.25) brightness(0.82) contrast(0.95);
+}
+.engraving figcaption {
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-top: 0.7rem;
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .endmark {

@@ -76,12 +76,21 @@ def main() -> None:
         title = re.sub(r"\s+", " ", m.group(2)).strip()
 
         paragraphs = []
-        for p in div.find_all("p", recursive=False):
-            # skip paragraphs living inside figure divs (guarded by recursive=False)
-            html = paragraph_html(p)
-            if html:
-                paragraphs.append(html)
-        chapters.append({"n": n, "title": title, "volume": volume, "paragraphs": paragraphs})
+        figures = []  # engravings, positioned after the paragraph at index afterPara
+        for child in div.children:
+            if not isinstance(child, Tag):
+                continue
+            if child.name == "p":
+                html = paragraph_html(child)
+                if html:
+                    paragraphs.append(html)
+            elif child.name == "div" and "fig" in (child.get("class") or []):
+                img = child.find("img")
+                if img and img.get("src"):
+                    fig_id = Path(img["src"]).stem  # "images/0009m.jpg" -> "0009m"
+                    figures.append({"afterPara": len(paragraphs) - 1, "id": fig_id})
+        chapters.append({"n": n, "title": title, "volume": volume,
+                         "paragraphs": paragraphs, "figures": figures})
 
     if len(chapters) != 117:
         sys.exit(f"expected 117 chapters, got {len(chapters)}")
@@ -100,7 +109,8 @@ def main() -> None:
 
         BOOK_DIR.joinpath("chapters", f"{cid}.json").write_text(
             json.dumps({"n": ch["n"], "id": cid, "title": ch["title"], "volume": ch["volume"],
-                        "paragraphs": ch["paragraphs"]}, ensure_ascii=False),
+                        "paragraphs": ch["paragraphs"], "figures": ch["figures"]},
+                       ensure_ascii=False),
             encoding="utf-8",
         )
         INPUT_DIR.joinpath(f"{cid}.txt").write_text(

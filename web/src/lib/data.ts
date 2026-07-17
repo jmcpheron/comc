@@ -1,4 +1,4 @@
-import type { Chapter, ChapterMentions, GraphData, TocEntry } from '../types'
+import type { Chapter, ChapterMentions, GraphData, ImageDescriptions, TocEntry } from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -31,6 +31,17 @@ export function loadChapter(n: number): Promise<Chapter> {
     chapterCache.set(n, p)
   }
   return p
+}
+
+let imagesPromise: Promise<ImageDescriptions> | undefined
+export function loadImageDescriptions(): Promise<ImageDescriptions> {
+  // absent until the vision pass has run — never block on it
+  imagesPromise ??= fetchJson<ImageDescriptions>('images.json').catch(() => ({}))
+  return imagesPromise
+}
+
+export function imageUrl(figId: string): string {
+  return `${base}images/${figId}.webp`
 }
 
 const mentionsCache = new Map<number, Promise<ChapterMentions>>()

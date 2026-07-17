@@ -6,13 +6,22 @@ export interface TocEntry {
   words: number
 }
 
+export interface Figure {
+  afterPara: number
+  id: string
+}
+
 export interface Chapter {
   n: number
   id: string
   title: string
   volume: string
   paragraphs: string[]
+  figures: Figure[]
 }
+
+/** LLM-generated engraving descriptions, keyed by figure id. */
+export type ImageDescriptions = Record<string, string>
 
 export interface GraphEntity {
   id: string

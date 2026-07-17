@@ -55,6 +55,14 @@ export default function TitlePage() {
           </div>
         </section>
       ))}
+
+      <footer className="colophon">
+        Text and engravings from the{' '}
+        <a href="https://www.gutenberg.org/ebooks/1184" target="_blank" rel="noreferrer">
+          Project Gutenberg illustrated edition
+        </a>{' '}
+        (public domain). Relationship graph extracted with Microsoft GraphRAG.
+      </footer>
     </main>
   )
 }

@@ -21,3 +21,6 @@ web/dist/
 .playwright-mcp/
 *.png
 !web/public/**/*.png
+
+# Engraving originals (cache)
+pipeline/images_raw/
