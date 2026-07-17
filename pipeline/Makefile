@@ -36,7 +36,7 @@ export:
 	uv run python -m comc_pipeline.export_mentions
 
 timeline:
-	@echo "Phase 3: timeline extraction (not yet wired)"
+	uv run python -m comc_pipeline.build_timeline
 
 knowledge:
 	@echo "Phase 4: knowledge extraction (not yet wired)"

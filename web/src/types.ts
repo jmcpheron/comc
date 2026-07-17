@@ -79,3 +79,32 @@ export interface ChapterMentions {
   chapter: number
   mentions: Mention[]
 }
+
+export type TimelinePrecision = 'exact' | 'approximate' | 'circa' | 'relative'
+
+export interface TimelineParticipant {
+  id: string
+  name: string
+}
+
+export interface TimelineEvent {
+  id: string
+  sort_date: string
+  date_label: string
+  precision: TimelinePrecision
+  phase: 'fall' | 'prison' | 'rebirth' | 'rome' | 'paris' | 'reckoning'
+  kind: string
+  title: string
+  summary: string
+  chapter: number
+  paragraph: number
+  chapter_title: string
+  source_excerpt: string
+  participants: TimelineParticipant[]
+}
+
+export interface TimelineData {
+  generated_from: string
+  chronology_note: string
+  events: TimelineEvent[]
+}

@@ -1,4 +1,12 @@
-import type { Chapter, ChapterMentions, GraphData, ImageDescriptions, ImageHotspots, TocEntry } from '../types'
+import type {
+  Chapter,
+  ChapterMentions,
+  GraphData,
+  ImageDescriptions,
+  ImageHotspots,
+  TimelineData,
+  TocEntry,
+} from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -61,4 +69,10 @@ export function loadMentions(n: number): Promise<ChapterMentions> {
     mentionsCache.set(n, p)
   }
   return p
+}
+
+let timelinePromise: Promise<TimelineData> | undefined
+export function loadTimeline(): Promise<TimelineData> {
+  timelinePromise ??= fetchJson<TimelineData>('timeline/events.json')
+  return timelinePromise
 }

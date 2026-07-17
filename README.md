@@ -25,6 +25,7 @@ make chapters          # Stage 0: HTML → chapter JSON + graphrag input
 make images            # Download/optimize the 449 public-domain engravings
 make describe          # Build-time vision captions
 make map-images        # Build-time clickable regions linked to graph entities
+make timeline          # Validate chronology and emit source-backed timeline JSON
 ```
 
 Image annotations are generated offline into `web/public/data/image-hotspots.json`.

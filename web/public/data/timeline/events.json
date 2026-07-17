@@ -1,0 +1,806 @@
+{
+  "generated_from": "pipeline/curated/timeline.yaml and the Project Gutenberg text",
+  "chronology_note": "Dumas gives exact dates for several anchor scenes but compresses or contradicts elapsed time elsewhere—most notably between the Paris episodes marked 1838 and the final 5 September anniversary described as ten years after 1829. Approximate labels preserve narrative order without claiming a precision the novel does not.",
+  "events": [
+    {
+      "id": "pharaon-arrives",
+      "sort_date": "1815-02-24",
+      "date_label": "24 February 1815",
+      "precision": "exact",
+      "phase": "fall",
+      "kind": "arrival",
+      "title": "The Pharaon returns to Marseilles",
+      "summary": "Edmond Dantès brings the Pharaon safely into port, poised to become its captain and marry Mercédès.",
+      "chapter": 1,
+      "paragraph": 0,
+      "chapter_title": "Marseilles—The Arrival",
+      "source_excerpt": "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde signalled the three-master, the Pharaon from Smyrna, Trieste, and Naples.",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        },
+        {
+          "id": "m-morrel",
+          "name": "M. Morrel"
+        }
+      ]
+    },
+    {
+      "id": "denunciation-written",
+      "sort_date": "1815-02-26",
+      "date_label": "Days later",
+      "precision": "relative",
+      "phase": "fall",
+      "kind": "betrayal",
+      "title": "A jealous conspiracy takes shape",
+      "summary": "Danglars drafts an anonymous denunciation; Fernand ensures it reaches the authorities, while Caderousse fails to intervene.",
+      "chapter": 4,
+      "paragraph": 57,
+      "chapter_title": "Conspiracy",
+      "source_excerpt": "“When one thinks,” said Caderousse, letting his hand drop on the paper, “there is here wherewithal to kill a man more sure than if we waited at the corner of a wood to assassinate him! I have always had more dread of a pen, a bottle of ink, and a sheet of paper, than of a sword or pistol.”",
+      "participants": [
+        {
+          "id": "danglars",
+          "name": "Danglars"
+        },
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        },
+        {
+          "id": "caderousse",
+          "name": "Caderousse"
+        },
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        }
+      ]
+    },
+    {
+      "id": "dantes-arrested",
+      "sort_date": "1815-02-28",
+      "date_label": "28 February 1815",
+      "precision": "exact",
+      "phase": "fall",
+      "kind": "betrayal",
+      "title": "Dantès is arrested at his betrothal feast",
+      "summary": "The celebration at La Réserve ends when a magistrate arrests Edmond as a suspected Bonapartist agent.",
+      "chapter": 5,
+      "paragraph": 54,
+      "chapter_title": "The Marriage Feast",
+      "source_excerpt": "“Edmond Dantès,” replied the magistrate, “I arrest you in the name of the law!”",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        },
+        {
+          "id": "danglars",
+          "name": "Danglars"
+        },
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        }
+      ]
+    },
+    {
+      "id": "villefort-burns-letter",
+      "sort_date": "1815-02-28",
+      "date_label": "That evening",
+      "precision": "relative",
+      "phase": "fall",
+      "kind": "betrayal",
+      "title": "Villefort chooses ambition",
+      "summary": "Discovering that the incriminating letter is addressed to his own father, Villefort burns it and secretly consigns the innocent sailor to prison.",
+      "chapter": 7,
+      "paragraph": 88,
+      "chapter_title": "The Examination",
+      "source_excerpt": "“You see,” continued he, glancing toward the grate, where fragments of burnt paper fluttered in the flames, “the letter is destroyed; you and I alone know of its existence; should you, therefore, be questioned, deny all knowledge of it—deny it boldly, and you are saved.”",
+      "participants": [
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        },
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "noirtier",
+          "name": "Noirtier"
+        }
+      ]
+    },
+    {
+      "id": "waterloo",
+      "sort_date": "1815-06-18",
+      "date_label": "18 June 1815",
+      "precision": "exact",
+      "phase": "fall",
+      "kind": "captivity",
+      "title": "Waterloo closes the door",
+      "summary": "Napoleon's defeat ends the Hundred Days. Morrel's petitions cease, and Dantès remains forgotten in the Château d’If.",
+      "chapter": 13,
+      "paragraph": 65,
+      "chapter_title": "The Hundred Days",
+      "source_excerpt": "And so Dantès, after the Hundred Days and after Waterloo, remained in his dungeon, forgotten of earth and heaven.",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "m-morrel",
+          "name": "M. Morrel"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        }
+      ]
+    },
+    {
+      "id": "prison-inspection",
+      "sort_date": "1816-07-30",
+      "date_label": "30 July 1816",
+      "precision": "exact",
+      "phase": "prison",
+      "kind": "captivity",
+      "title": "The inspector offers false hope",
+      "summary": "A prison inspector records Dantès's plea but leaves Villefort's damning note unchallenged, prolonging the confinement.",
+      "chapter": 14,
+      "paragraph": 125,
+      "chapter_title": "The Two Prisoners",
+      "source_excerpt": "This visit had infused new vigor into Dantès; he had, till then, forgotten the date; but now, with a fragment of plaster, he wrote the date, 30th July, 1816, and made a mark every day, in order not to lose his reckoning again. Days and weeks passed away, then months—Dantès still waited; he at first…",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        }
+      ]
+    },
+    {
+      "id": "faria-arrives",
+      "sort_date": "1819-01-01",
+      "date_label": "Around 1819",
+      "precision": "circa",
+      "phase": "prison",
+      "kind": "discovery",
+      "title": "Abbé Faria breaks through",
+      "summary": "After nearly four years alone, Dantès hears digging. The tunnel brings him a teacher, friend, and intellectual father.",
+      "chapter": 15,
+      "paragraph": 130,
+      "chapter_title": "Number 34 and Number 27",
+      "source_excerpt": "In a moment that part of the floor on which Dantès was resting his two hands, as he knelt with his head in the opening, suddenly gave way; he drew back smartly, while a mass of stones and earth disappeared in a hole that opened beneath the aperture he himself had formed. Then from the bottom of this…",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "abbe-faria-1350",
+          "name": "Abbé Faria"
+        }
+      ]
+    },
+    {
+      "id": "faria-dies",
+      "sort_date": "1829-01-15",
+      "date_label": "Early 1829",
+      "precision": "approximate",
+      "phase": "prison",
+      "kind": "loss",
+      "title": "Faria dies in captivity",
+      "summary": "A final seizure kills the abbé after he has educated Edmond and entrusted him with the secret of the Spada treasure.",
+      "chapter": 19,
+      "paragraph": 47,
+      "chapter_title": "The Third Attack",
+      "source_excerpt": "The doctor analyzed the symptoms of the malady to which the prisoner had succumbed, and declared that he was dead. Questions and answers followed in a nonchalant manner that made Dantès indignant, for he felt that all the world should have for the poor abbé a love and respect equal to his own.",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "abbe-faria-1350",
+          "name": "Abbé Faria"
+        }
+      ]
+    },
+    {
+      "id": "dantes-escapes",
+      "sort_date": "1829-01-16",
+      "date_label": "That night",
+      "precision": "relative",
+      "phase": "rebirth",
+      "kind": "escape",
+      "title": "The dead man escapes",
+      "summary": "Dantès takes Faria's place in the burial sack, is thrown into the sea, cuts himself free, and swims toward liberty.",
+      "chapter": 20,
+      "paragraph": 46,
+      "chapter_title": "The Cemetery of the Château d’If",
+      "source_excerpt": "Dantès had been flung into the sea, and was dragged into its depths by a thirty-six-pound shot tied to his feet.",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "abbe-faria-1350",
+          "name": "Abbé Faria"
+        }
+      ]
+    },
+    {
+      "id": "treasure-found",
+      "sort_date": "1829-02-01",
+      "date_label": "Soon after",
+      "precision": "relative",
+      "phase": "rebirth",
+      "kind": "discovery",
+      "title": "The Spada treasure is found",
+      "summary": "On Monte Cristo, Edmond opens the hidden coffer of gold, jewels, and coin that will finance his reinvention.",
+      "chapter": 24,
+      "paragraph": 54,
+      "chapter_title": "The Secret Cave",
+      "source_excerpt": "Three compartments divided the coffer. In the first, blazed piles of golden coin; in the second, were ranged bars of unpolished gold, which possessed nothing attractive save their value; in the third, Edmond grasped handfuls of diamonds, pearls, and rubies, which, as they fell on one another…",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "abbe-faria-1350",
+          "name": "Abbé Faria"
+        }
+      ]
+    },
+    {
+      "id": "caderousse-confesses",
+      "sort_date": "1829-05-01",
+      "date_label": "Spring 1829",
+      "precision": "approximate",
+      "phase": "rebirth",
+      "kind": "revelation",
+      "title": "The past is accounted for",
+      "summary": "Disguised as Abbé Busoni, Edmond hears Caderousse name Danglars as author of the denunciation and Fernand as the man who posted it.",
+      "chapter": 27,
+      "paragraph": 43,
+      "chapter_title": "The Story",
+      "source_excerpt": "“It was Danglars who wrote the denunciation with his left hand, that his writing might not be recognized, and Fernand who put it in the post.”",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "caderousse",
+          "name": "Caderousse"
+        },
+        {
+          "id": "danglars",
+          "name": "Danglars"
+        },
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        }
+      ]
+    },
+    {
+      "id": "morrel-extension",
+      "sort_date": "1829-06-05",
+      "date_label": "5 June 1829",
+      "precision": "exact",
+      "phase": "rebirth",
+      "kind": "rescue",
+      "title": "Thomson & French grants a reprieve",
+      "summary": "In another disguise, Edmond buys Morrel's debts and extends the failing shipowner's obligations to September.",
+      "chapter": 29,
+      "paragraph": 120,
+      "chapter_title": "The House of Morrel & Son",
+      "source_excerpt": "“Oh, I take everything on myself. Today is the 5th of June.”",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "m-morrel",
+          "name": "M. Morrel"
+        }
+      ]
+    },
+    {
+      "id": "pharaon-restored",
+      "sort_date": "1829-09-05",
+      "date_label": "5 September 1829",
+      "precision": "exact",
+      "phase": "rebirth",
+      "kind": "rescue",
+      "title": "Morrel & Son is saved",
+      "summary": "As Morrel faces ruin, his debts are paid and a perfect replacement for the lost Pharaon sails into Marseilles.",
+      "chapter": 30,
+      "paragraph": 138,
+      "chapter_title": "The Fifth of September",
+      "source_excerpt": "And, wonderful to see, in front of the tower of Saint-Jean, was a ship bearing on her stern these words, printed in white letters, “The Pharaon, Morrel & Son, of Marseilles.” She was the exact duplicate of the other Pharaon, and loaded, as that had been, with cochineal and indigo. She cast anchor…",
+      "participants": [
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "m-morrel",
+          "name": "M. Morrel"
+        },
+        {
+          "id": "maximilian-morrel",
+          "name": "Maximilian Morrel"
+        }
+      ]
+    },
+    {
+      "id": "peppino-pardoned",
+      "sort_date": "1838-02-23",
+      "date_label": "Carnival, 1838",
+      "precision": "approximate",
+      "phase": "rome",
+      "kind": "power",
+      "title": "A pardon reveals the Count's reach",
+      "summary": "Before Franz and Albert, Monte Cristo secures Peppino's last-minute pardon and displays his influence over Rome's hidden machinery.",
+      "chapter": 35,
+      "paragraph": 121,
+      "chapter_title": "La Mazzolata",
+      "source_excerpt": "“A pardon for Peppino, called Rocca Priori,” said the principal friar. And he passed the paper to the officer commanding the carbineers, who read and returned it to him.",
+      "participants": [
+        {
+          "id": "franz",
+          "name": "Franz"
+        },
+        {
+          "id": "albert",
+          "name": "Albert"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        }
+      ]
+    },
+    {
+      "id": "albert-rescued",
+      "sort_date": "1838-02-27",
+      "date_label": "The last night of Carnival",
+      "precision": "relative",
+      "phase": "rome",
+      "kind": "rescue",
+      "title": "Monte Cristo frees Albert",
+      "summary": "When Luigi Vampa kidnaps Albert for ransom, the Count enters the catacombs and obtains his release with a word.",
+      "chapter": 37,
+      "paragraph": 194,
+      "chapter_title": "The Catacombs of Saint Sebastian",
+      "source_excerpt": "“You have this evening carried off and conveyed hither the Viscount Albert de Morcerf. Well,” continued the count, in a tone that made Franz shudder, “this young gentleman is one of my friends—this young gentleman lodges in the same hotel as myself—this young gentleman has been up and down the Corso…",
+      "participants": [
+        {
+          "id": "albert",
+          "name": "Albert"
+        },
+        {
+          "id": "franz",
+          "name": "Franz"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        }
+      ]
+    },
+    {
+      "id": "count-arrives-paris",
+      "sort_date": "1838-05-21",
+      "date_label": "21 May 1838",
+      "precision": "exact",
+      "phase": "paris",
+      "kind": "arrival",
+      "title": "Monte Cristo enters Paris society",
+      "summary": "Precisely three months after his promise in Rome, the Count arrives for breakfast at Albert's home and meets the families tied to Edmond's past.",
+      "chapter": 39,
+      "paragraph": 0,
+      "chapter_title": "The Guests",
+      "source_excerpt": "In the house in the Rue du Helder, where Albert had invited the Count of Monte Cristo, everything was being prepared on the morning of the 21st of May to do honor to the occasion. Albert de Morcerf inhabited a pavilion situated at the corner of a large court, and directly opposite another building…",
+      "participants": [
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "albert",
+          "name": "Albert"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        },
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        }
+      ]
+    },
+    {
+      "id": "auteuil-dinner",
+      "sort_date": "1838-07-01",
+      "date_label": "Summer 1838",
+      "precision": "approximate",
+      "phase": "paris",
+      "kind": "revelation",
+      "title": "The garden at Auteuil gives up its secret",
+      "summary": "At dinner, Monte Cristo recounts the discovery of an infant's skeleton, terrifying Villefort and Madame Danglars with their buried crime.",
+      "chapter": 63,
+      "paragraph": 101,
+      "chapter_title": "The Dinner",
+      "source_excerpt": "“Stay,” said Monte Cristo, “here, in this very spot” (and he stamped upon the ground), “I had the earth dug up and fresh mould put in, to refresh these old trees; well, my man, digging, found a box, or rather, the iron-work of a box, in the midst of which was the skeleton of a newly born infant.”",
+      "participants": [
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        },
+        {
+          "id": "madame-danglars",
+          "name": "Madame Danglars"
+        }
+      ]
+    },
+    {
+      "id": "noirtier-confesses",
+      "sort_date": "1838-07-15",
+      "date_label": "Later that summer",
+      "precision": "relative",
+      "phase": "paris",
+      "kind": "revelation",
+      "title": "Noirtier names himself",
+      "summary": "A secret Bonapartist record reveals how Franz's father died; Noirtier admits he was the fatal duelist and prevents Valentine's marriage.",
+      "chapter": 75,
+      "paragraph": 99,
+      "chapter_title": "A Signed Statement",
+      "source_excerpt": "“You!” cried Franz, whose hair stood on end; “you, M. Noirtier—you killed my father?”",
+      "participants": [
+        {
+          "id": "noirtier",
+          "name": "Noirtier"
+        },
+        {
+          "id": "franz",
+          "name": "Franz"
+        },
+        {
+          "id": "valentine",
+          "name": "Valentine"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        }
+      ]
+    },
+    {
+      "id": "caderousse-dies",
+      "sort_date": "1838-08-01",
+      "date_label": "Weeks later",
+      "precision": "relative",
+      "phase": "paris",
+      "kind": "loss",
+      "title": "Caderousse names his murderer",
+      "summary": "After attempting to rob Monte Cristo, Caderousse is stabbed by Benedetto and dies after signing an accusation against him.",
+      "chapter": 83,
+      "paragraph": 27,
+      "chapter_title": "The Hand of God",
+      "source_excerpt": "“I die, murdered by the Corsican Benedetto, my comrade in the galleys at Toulon, No. 59.”",
+      "participants": [
+        {
+          "id": "caderousse",
+          "name": "Caderousse"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "andrea",
+          "name": "Andrea"
+        }
+      ]
+    },
+    {
+      "id": "haydee-testifies",
+      "sort_date": "1838-08-15",
+      "date_label": "Late summer 1838",
+      "precision": "approximate",
+      "phase": "paris",
+      "kind": "reckoning",
+      "title": "Haydée condemns Morcerf",
+      "summary": "Before the Chamber of Peers, Haydée identifies Fernand as the officer who betrayed Ali Pasha and sold his wife and daughter.",
+      "chapter": 86,
+      "paragraph": 76,
+      "chapter_title": "The Trial",
+      "source_excerpt": "“These words had been pronounced with such enthusiasm and evident truth, that every eye was fixed on the count’s forehead, and he himself passed his hand across it, as if he felt Ali’s blood still lingering there. ‘You positively recognize M. de Morcerf as the officer, Fernand Mondego?’—‘Indeed I…",
+      "participants": [
+        {
+          "id": "haydee",
+          "name": "Haydée"
+        },
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "albert",
+          "name": "Albert"
+        }
+      ]
+    },
+    {
+      "id": "duel-averted",
+      "sort_date": "1838-08-16",
+      "date_label": "The following morning",
+      "precision": "relative",
+      "phase": "paris",
+      "kind": "mercy",
+      "title": "Albert lays down his challenge",
+      "summary": "After Mercédès reveals Edmond's identity and the truth of Fernand's betrayal, Albert publicly apologizes instead of fighting the Count.",
+      "chapter": 90,
+      "paragraph": 148,
+      "chapter_title": "The Meeting",
+      "source_excerpt": "“Gentlemen,” said he, “M. de Monte Cristo receives my apology. I had acted hastily towards him. Hasty actions are generally bad ones. Now my fault is repaired. I hope the world will not call me cowardly for acting as my conscience dictated. But if anyone should entertain a false opinion of me,”…",
+      "participants": [
+        {
+          "id": "albert",
+          "name": "Albert"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        }
+      ]
+    },
+    {
+      "id": "fernand-dies",
+      "sort_date": "1838-08-16",
+      "date_label": "That day",
+      "precision": "relative",
+      "phase": "paris",
+      "kind": "loss",
+      "title": "Fernand confronts Edmond Dantès",
+      "summary": "Stripped of honor and abandoned by his family, Fernand recognizes Edmond beneath the Count's disguise and takes his own life.",
+      "chapter": 92,
+      "paragraph": 102,
+      "chapter_title": "The Suicide",
+      "source_excerpt": "And at the very moment when the wheels of that coach crossed the gateway a report was heard, and a thick smoke escaped through one of the panes of the window, which was broken by the explosion.",
+      "participants": [
+        {
+          "id": "fernand",
+          "name": "Fernand"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "mercedes-150",
+          "name": "Mercédès"
+        },
+        {
+          "id": "albert",
+          "name": "Albert"
+        }
+      ]
+    },
+    {
+      "id": "valentine-apparently-dies",
+      "sort_date": "1839-09-01",
+      "date_label": "Before 5 September 1839",
+      "precision": "approximate",
+      "phase": "reckoning",
+      "kind": "loss",
+      "title": "Valentine appears to die",
+      "summary": "Monte Cristo's protective plan is hidden even from Maximilian, who believes poison has taken Valentine from him.",
+      "chapter": 102,
+      "paragraph": 20,
+      "chapter_title": "Valentine",
+      "source_excerpt": "“I say that Valentine is dead!” replied d’Avrigny, in a voice terrible in its solemn calmness.",
+      "participants": [
+        {
+          "id": "valentine",
+          "name": "Valentine"
+        },
+        {
+          "id": "maximilian-morrel",
+          "name": "Maximilian Morrel"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "madame-de-villefort",
+          "name": "Madame De Villefort"
+        }
+      ]
+    },
+    {
+      "id": "danglars-flees",
+      "sort_date": "1839-09-02",
+      "date_label": "Soon after",
+      "precision": "relative",
+      "phase": "reckoning",
+      "kind": "reckoning",
+      "title": "Danglars abandons his bank",
+      "summary": "Forced to honor enormous withdrawals, Danglars gathers the cash that remains, readies his passport, and prepares to flee Paris.",
+      "chapter": 104,
+      "paragraph": 162,
+      "chapter_title": "Danglars’ Signature",
+      "source_excerpt": "Then he double-locked his door, emptied all his drawers, collected about fifty thousand francs in bank-notes, burned several papers, left others exposed to view, and then commenced writing a letter which he addressed:",
+      "participants": [
+        {
+          "id": "danglars",
+          "name": "Danglars"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        }
+      ]
+    },
+    {
+      "id": "benedetto-trial",
+      "sort_date": "1839-09-03",
+      "date_label": "Days later",
+      "precision": "relative",
+      "phase": "reckoning",
+      "kind": "revelation",
+      "title": "Benedetto indicts his father",
+      "summary": "At his murder trial, Benedetto announces that he is Villefort's son and recounts the night he was buried alive at Auteuil.",
+      "chapter": 110,
+      "paragraph": 42,
+      "chapter_title": "The Indictment",
+      "source_excerpt": "“I said anything I pleased, in order that the solemn declaration I have just made should not be withheld, which otherwise would certainly have been the case. I now repeat that I was born at Auteuil on the night of the 27th of September, 1817, and that I am the son of the procureur, M. de Villefort.…",
+      "participants": [
+        {
+          "id": "andrea",
+          "name": "Andrea"
+        },
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        },
+        {
+          "id": "madame-danglars",
+          "name": "Madame Danglars"
+        }
+      ]
+    },
+    {
+      "id": "villefort-ruined",
+      "sort_date": "1839-09-04",
+      "date_label": "The same day",
+      "precision": "relative",
+      "phase": "reckoning",
+      "kind": "loss",
+      "title": "Vengeance exceeds its bounds",
+      "summary": "Villefort finds his wife and young son dead. Faced with the cost of his design, Monte Cristo admits he has gone too far.",
+      "chapter": 111,
+      "paragraph": 64,
+      "chapter_title": "Expiation",
+      "source_excerpt": "“There, Edmond Dantès!” he said, pointing to the bodies of his wife and child, “see, are you well avenged?”",
+      "participants": [
+        {
+          "id": "villefort",
+          "name": "Villefort"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        },
+        {
+          "id": "madame-de-villefort",
+          "name": "Madame De Villefort"
+        }
+      ]
+    },
+    {
+      "id": "danglars-pardoned",
+      "sort_date": "1839-10-04",
+      "date_label": "Early October 1839",
+      "precision": "approximate",
+      "phase": "reckoning",
+      "kind": "mercy",
+      "title": "Edmond pardons Danglars",
+      "summary": "After forcing Danglars to understand the hunger suffered by Edmond's father, Monte Cristo reveals himself, forgives his last enemy, and lets him live.",
+      "chapter": 116,
+      "paragraph": 77,
+      "chapter_title": "The Pardon",
+      "source_excerpt": "“I am he whom you sold and dishonored—I am he whose betrothed you prostituted—I am he upon whom you trampled that you might raise yourself to fortune—I am he whose father you condemned to die of hunger—I am he whom you also condemned to starvation, and who yet forgives you, because he hopes to be…",
+      "participants": [
+        {
+          "id": "danglars",
+          "name": "Danglars"
+        },
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        },
+        {
+          "id": "count-of-monte-cristo",
+          "name": "Count of Monte Cristo"
+        }
+      ]
+    },
+    {
+      "id": "wait-and-hope",
+      "sort_date": "1839-10-05",
+      "date_label": "5 October, c. 1839",
+      "precision": "approximate",
+      "phase": "reckoning",
+      "kind": "hope",
+      "title": "Valentine returns; the Count departs",
+      "summary": "On Monte Cristo, Maximilian is reunited with Valentine. Edmond sails away with Haydée, leaving the counsel to “wait and hope.”",
+      "chapter": 117,
+      "paragraph": 134,
+      "chapter_title": "The Fifth of October",
+      "source_excerpt": "“Live, then, and be happy, beloved children of my heart, and never forget that until the day when God shall deign to reveal the future to man, all human wisdom is summed up in these two words,—‘Wait and hope.’—Your friend,",
+      "participants": [
+        {
+          "id": "maximilian-morrel",
+          "name": "Maximilian Morrel"
+        },
+        {
+          "id": "valentine",
+          "name": "Valentine"
+        },
+        {
+          "id": "haydee",
+          "name": "Haydée"
+        },
+        {
+          "id": "edmond-dantes",
+          "name": "Edmond Dantès"
+        }
+      ]
+    }
+  ]
+}
