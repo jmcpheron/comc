@@ -40,3 +40,16 @@ export interface GraphData {
   entities: GraphEntity[]
   relationships: GraphRelationship[]
 }
+
+export interface Mention {
+  para: number
+  entityId: string
+  start: number
+  end: number
+  surface: string
+}
+
+export interface ChapterMentions {
+  chapter: number
+  mentions: Mention[]
+}

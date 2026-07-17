@@ -1,0 +1,77 @@
+# Curated identity table: one entry per real character/place, listing every
+# surface form GraphRAG extracts as a separate entity. This file is BOTH the
+# merge input (Stage 3) and the intrigue-layer persona data (Phase 4).
+#
+# Fields:
+#   id:        stable slug used everywhere in the web data
+#   canonical: display name
+#   type:      person | location | organization | event | object
+#   aliases:   surface forms to merge (exact match after merge_rules.normalize)
+#   personas:  (optional) assumed identities with the chapter they first appear —
+#              this is intrigue data, ignored by the merge itself
+#
+# Workflow: run `make merge` — it prints a triage report of high-degree
+# unmerged entities and near-duplicate candidates. Promote them into entries
+# here and re-run until the report is quiet.
+
+- id: edmond-dantes
+  canonical: Edmond Dantès
+  type: person
+  aliases:
+    - Dantès
+    - Edmond
+    - Edmond Dantès
+    - The Count of Monte Cristo
+    - Count of Monte Cristo
+    - Monte Cristo
+    - The Count
+    - Abbé Busoni
+    - Lord Wilmore
+    - Sinbad the Sailor
+    - Number 34
+  personas:
+    - { alias: Number 34, first_chapter: 14 }
+    - { alias: Abbé Busoni, first_chapter: 26 }
+    - { alias: Sinbad the Sailor, first_chapter: 31 }
+    - { alias: The Count of Monte Cristo, first_chapter: 31 }
+    - { alias: Lord Wilmore, first_chapter: 50 }
+
+- id: fernand
+  canonical: Fernand Mondego
+  type: person
+  aliases:
+    - Fernand
+    - Fernand Mondego
+    - Count de Morcerf
+    - Comte de Morcerf
+    - Morcerf
+    - M. de Morcerf
+
+- id: villefort
+  canonical: Gérard de Villefort
+  type: person
+  aliases:
+    - Villefort
+    - M. de Villefort
+    - Gérard de Villefort
+    - The Deputy Procureur
+    - The Procureur du Roi
+
+- id: mercedes
+  canonical: Mercédès
+  type: person
+  aliases:
+    - Mercédès
+    - Countess de Morcerf
+    - Madame de Morcerf
+
+- id: danglars
+  canonical: Danglars
+  type: person
+  aliases:
+    - Danglars
+    - Baron Danglars
+    - M. Danglars
+
+# --- Add more entries as the triage report surfaces them (top ~20 characters
+# --- cover most of the graph's degree mass).

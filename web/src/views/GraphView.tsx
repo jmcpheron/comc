@@ -71,6 +71,9 @@ function EntityCard({ entity, data }: { entity: GraphEntity; data: GraphData }) 
         {entity.type || 'entity'}
       </p>
       <h2>{entity.name}</h2>
+      {entity.aliases.length > 0 && (
+        <p className="aka">also: {entity.aliases.join(' · ')}</p>
+      )}
       {entity.description && <p className="desc">{entity.description}</p>}
       {neighbors.length > 0 && (
         <>

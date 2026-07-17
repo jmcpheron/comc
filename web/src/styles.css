@@ -297,6 +297,18 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   text-rendering: optimizeLegibility;
 }
 
+.prose mark.mention {
+  background: none;
+  color: inherit;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.prose mark.mention:hover {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  border-bottom-color: var(--crimson);
+}
+
 .prose p:first-of-type::first-letter {
   font-family: var(--display);
   font-weight: 600;
@@ -454,6 +466,7 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   color: var(--gold);
   margin: 1rem 0 0.35rem;
 }
+.entity-card .aka { font-style: italic; font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.5rem; }
 .entity-card .desc { font-size: 0.92rem; margin: 0; }
 .entity-card ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }
 .entity-card li { margin-bottom: 0.3rem; }

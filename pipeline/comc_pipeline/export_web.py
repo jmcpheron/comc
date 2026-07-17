@@ -15,6 +15,8 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
+from comc_pipeline import merge_aliases
+
 REPO = Path(__file__).resolve().parents[2]
 OUTPUT = REPO / "pipeline" / "graphrag" / "output"
 WEB_GRAPH = REPO / "web" / "public" / "data" / "graph"
@@ -56,6 +58,19 @@ def main() -> None:
         chs = {tu_chapter.get(tid, 0) for tid in aslist(text_unit_ids)}
         return sorted(c for c in chs if c)
 
+    # Alias merge (Stage 3) — no-op until merge_rules is implemented
+    if merge_aliases.rules_ready():
+        entities, relationships, _ = merge_aliases.apply_merge(entities, relationships)
+        # recompute degree from the merged edge list (max-of-group undercounts)
+        deg = pd.concat([relationships["source"], relationships["target"]]).value_counts()
+        entities["degree"] = entities["title"].map(deg).fillna(0).astype(int)
+        print(f"alias merge applied: {len(entities)} entities after merging")
+    else:
+        entities = entities.copy()
+        entities["canonical_id"] = None
+        entities["merged_aliases"] = [[] for _ in range(len(entities))]
+        print("alias merge SKIPPED (merge_rules not implemented yet) — raw export")
+
     # entity title -> leaf community id
     entity_community: dict[str, int] = {}
     for row in communities.sort_values("level").itertuples():
@@ -63,7 +78,10 @@ def main() -> None:
             entity_community[eid] = int(row.community)  # deeper levels overwrite
 
     kept = entities[entities["degree"] >= MIN_DEGREE].copy()
-    kept["slug"] = kept["title"].map(slugify)
+    # canonical (curated) entities keep their stable id; the rest get slugs
+    kept["slug"] = kept.apply(
+        lambda r: r["canonical_id"] or slugify(r["title"]), axis=1
+    )
     # slug collisions (rare pre-merge): disambiguate with the readable id
     dupes = kept["slug"].duplicated(keep=False)
     kept.loc[dupes, "slug"] = kept.loc[dupes].apply(
@@ -94,7 +112,7 @@ def main() -> None:
             "id": row.slug,
             "name": row.title.title() if row.title.isupper() else row.title,
             "type": (row.type or "").lower(),
-            "aliases": [],
+            "aliases": list(row.merged_aliases),
             "description": row.description or "",
             "degree": int(row.degree),
             "community": entity_community.get(row.id, -1),

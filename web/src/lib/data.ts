@@ -1,4 +1,4 @@
-import type { Chapter, GraphData, TocEntry } from '../types'
+import type { Chapter, ChapterMentions, GraphData, TocEntry } from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -29,6 +29,18 @@ export function loadChapter(n: number): Promise<Chapter> {
   if (!p) {
     p = fetchJson<Chapter>(`book/chapters/ch${String(n).padStart(3, '0')}.json`)
     chapterCache.set(n, p)
+  }
+  return p
+}
+
+const mentionsCache = new Map<number, Promise<ChapterMentions>>()
+export function loadMentions(n: number): Promise<ChapterMentions> {
+  let p = mentionsCache.get(n)
+  if (!p) {
+    p = fetchJson<ChapterMentions>(`mentions/ch${String(n).padStart(3, '0')}.json`)
+      // missing mentions must never break reading
+      .catch(() => ({ chapter: n, mentions: [] }))
+    mentionsCache.set(n, p)
   }
   return p
 }

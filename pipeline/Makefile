@@ -18,10 +18,11 @@ index-full: chapters
 
 # Later stages (added phase by phase):
 merge:
-	@echo "Phase 2: alias merge (not yet wired)"
+	uv run python -m comc_pipeline.merge_aliases
 
 export:
-	uv run python comc_pipeline/export_web.py
+	uv run python -m comc_pipeline.export_web
+	uv run python -m comc_pipeline.export_mentions
 
 timeline:
 	@echo "Phase 3: timeline extraction (not yet wired)"
