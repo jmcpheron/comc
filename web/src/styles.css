@@ -619,19 +619,31 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
 .engraving-explore.active { border-color: var(--gold); color: var(--crimson); }
 .engraving-explore span { color: var(--gold); font-size: 1.1rem; }
 
-.image-hotspot-box {
+.image-hotspot-overlay,
+.image-hotspot-controls {
   position: absolute;
-  border: 1.5px dashed color-mix(in srgb, var(--crimson) 80%, transparent);
-  border-radius: 12%;
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  inset: calc(0.5rem + 1px);
   pointer-events: none;
-  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
-.image-hotspot-box.active {
-  border-style: solid;
-  border-color: var(--crimson);
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 72%, transparent);
+.image-hotspot-overlay {
+  width: calc(100% - 1rem - 2px);
+  height: calc(100% - 1rem - 2px);
+  overflow: visible;
+}
+.image-hotspot-controls { display: block; }
+.image-hotspot-outline {
+  fill: color-mix(in srgb, var(--gold) 7%, transparent);
+  stroke: color-mix(in srgb, var(--crimson) 82%, transparent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+}
+.image-hotspot-outline.active {
+  fill: color-mix(in srgb, var(--gold) 16%, transparent);
+  stroke: var(--crimson);
+  stroke-width: 2.5px;
+  stroke-dasharray: none;
 }
 
 .image-hotspot {
@@ -639,8 +651,8 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   transform: translate(-50%, -50%);
   border: 2px solid var(--paper);
   border-radius: 50%;
@@ -650,6 +662,7 @@ a { color: var(--crimson); text-decoration-color: color-mix(in srgb, var(--crims
   color: var(--paper);
   font: 600 0.74rem/1 var(--display);
   cursor: pointer;
+  pointer-events: auto;
   transition: transform 0.15s ease, background 0.15s ease;
 }
 .image-hotspot:hover,

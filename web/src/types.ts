@@ -29,7 +29,12 @@ export interface ImageHotspot {
   kind: 'person' | 'object' | 'location' | 'detail'
   entityId: string | null
   description: string
-  box: {
+  /** Ordered points around the visible silhouette, normalized from 0 to 1. */
+  outline?: [number, number][]
+  /** Marker position on the target, normalized from 0 to 1. */
+  anchor?: [number, number]
+  /** Legacy rectangle retained while older generated data is being remapped. */
+  box?: {
     x: number
     y: number
     width: number

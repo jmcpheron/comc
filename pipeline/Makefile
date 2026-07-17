@@ -9,7 +9,7 @@ describe:
 
 # Interactive, graph-linked regions. Start with: make map-images MAP_ARGS="--chapter 1"
 map-images:
-	uv run python -m comc_pipeline.map_images $(MAP_ARGS)
+	uv run --extra vision python -m comc_pipeline.map_images $(MAP_ARGS)
 
 # Stage 0: HTML -> reader JSON + graphrag input text
 chapters:
