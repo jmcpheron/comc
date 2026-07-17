@@ -17,12 +17,31 @@ export interface Bookmark {
   createdAt: number
 }
 
+export interface Annotation {
+  id: string
+  chapter: number
+  /** Single paragraph — selections crossing paragraphs clamp to the start paragraph. */
+  paragraph: number
+  /** Plain-text offsets into the paragraph <p>.textContent. */
+  start: number
+  end: number
+  /** Exact highlighted text plus 16 chars of context each side, for re-anchoring. */
+  quote: string
+  prefix: string
+  suffix: string
+  /** Empty string = highlight without a comment. */
+  note: string
+  createdAt: number
+  updatedAt: number
+}
+
 interface AppState {
   /** Exact reading position, persisted locally for resume and graph return links. */
   readingPlace: ReadingPlace
   /** Kept as a convenience for views that only care about the chapter. */
   chapterCursor: number
   bookmarks: Bookmark[]
+  annotations: Annotation[]
   /** Selected entity (character/place) — used by graph/reader/timeline. */
   selectedEntityId: string | null
   theme: Theme
@@ -30,6 +49,12 @@ interface AppState {
   setChapterCursor: (n: number) => void
   toggleBookmark: (bookmark: Omit<Bookmark, 'id' | 'createdAt'>) => void
   removeBookmark: (id: string) => void
+  /** Returns the new annotation's id so callers can open the note panel on it. */
+  addAnnotation: (a: Omit<Annotation, 'id' | 'createdAt' | 'updatedAt'>) => string
+  updateAnnotationNote: (id: string, note: string) => void
+  removeAnnotation: (id: string) => void
+  /** Merge imported annotations, skipping ids that already exist. Returns count added. */
+  importAnnotations: (items: Annotation[]) => number
   selectEntity: (id: string | null) => void
   toggleTheme: () => void
 }
@@ -37,6 +62,7 @@ interface AppState {
 const PLACE_KEY = 'comc.reading-place'
 const LEGACY_CURSOR_KEY = 'comc.cursor'
 const BOOKMARKS_KEY = 'comc.bookmarks'
+const ANNOTATIONS_KEY = 'comc.annotations'
 
 function validChapter(value: unknown): value is number {
   return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= 117
@@ -77,6 +103,41 @@ function loadBookmarks(): Bookmark[] {
   }
 }
 
+export function isValidAnnotation(item: unknown): item is Annotation {
+  const a = item as Partial<Annotation> | null
+  return (
+    typeof a?.id === 'string' &&
+    validChapter(a?.chapter) &&
+    Number.isInteger(a?.paragraph) && Number(a?.paragraph) >= 0 &&
+    Number.isInteger(a?.start) && Number(a?.start) >= 0 &&
+    Number.isInteger(a?.end) && Number(a?.end) > Number(a?.start) &&
+    typeof a?.quote === 'string' && a.quote.length > 0 &&
+    typeof a?.prefix === 'string' &&
+    typeof a?.suffix === 'string' &&
+    typeof a?.note === 'string'
+  )
+}
+
+function sortAnnotations(items: Annotation[]): Annotation[] {
+  return [...items].sort(
+    (a, b) => a.chapter - b.chapter || a.paragraph - b.paragraph || a.start - b.start,
+  )
+}
+
+function loadAnnotations(): Annotation[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(ANNOTATIONS_KEY) ?? '[]')
+    if (!Array.isArray(parsed)) return []
+    return sortAnnotations(parsed.filter(isValidAnnotation))
+  } catch {
+    return []
+  }
+}
+
+function persistAnnotations(items: Annotation[]): void {
+  localStorage.setItem(ANNOTATIONS_KEY, JSON.stringify(items))
+}
+
 const initialPlace = loadReadingPlace()
 const storedTheme = (localStorage.getItem('comc.theme') as Theme | null) ??
   (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
@@ -85,6 +146,7 @@ export const useApp = create<AppState>((set) => ({
   readingPlace: initialPlace,
   chapterCursor: initialPlace.chapter,
   bookmarks: loadBookmarks(),
+  annotations: loadAnnotations(),
   selectedEntityId: null,
   theme: storedTheme,
   setReadingPlace: (chapter, paragraph) =>
@@ -126,6 +188,46 @@ export const useApp = create<AppState>((set) => ({
       localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks))
       return { bookmarks }
     }),
+  addAnnotation: (a) => {
+    const id = crypto.randomUUID()
+    const now = Date.now()
+    set((state) => {
+      const annotations = sortAnnotations([
+        ...state.annotations,
+        { ...a, id, createdAt: now, updatedAt: now },
+      ])
+      persistAnnotations(annotations)
+      return { annotations }
+    })
+    return id
+  },
+  updateAnnotationNote: (id, note) =>
+    set((state) => {
+      const annotations = state.annotations.map((item) =>
+        item.id === id ? { ...item, note, updatedAt: Date.now() } : item,
+      )
+      persistAnnotations(annotations)
+      return { annotations }
+    }),
+  removeAnnotation: (id) =>
+    set((state) => {
+      const annotations = state.annotations.filter((item) => item.id !== id)
+      persistAnnotations(annotations)
+      return { annotations }
+    }),
+  importAnnotations: (items) => {
+    let added = 0
+    set((state) => {
+      const existing = new Set(state.annotations.map((item) => item.id))
+      const fresh = items.filter((item) => isValidAnnotation(item) && !existing.has(item.id))
+      added = fresh.length
+      if (!added) return state
+      const annotations = sortAnnotations([...state.annotations, ...fresh])
+      persistAnnotations(annotations)
+      return { annotations }
+    })
+    return added
+  },
   selectEntity: (id) => set({ selectedEntityId: id }),
   toggleTheme: () =>
     set((state) => {

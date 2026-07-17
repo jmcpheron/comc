@@ -30,6 +30,24 @@ Keep it explainable: exact match after normalization. Fuzzy matching
 
 from __future__ import annotations
 
+import re
+import unicodedata
+
+
+NON_WORD_RE = re.compile(r"[^\w]+", flags=re.UNICODE)
+
+
+def fold_diacritics(value: str) -> str:
+    """Remove combining diacritical marks while preserving letter case.
+
+    NFKD handles both precomposed text (``Mercédès``) and compatibility
+    characters.  Keeping this operation separate from punctuation cleanup lets
+    the mention exporter use the same Unicode rules while preserving exact
+    source offsets.
+    """
+    decomposed = unicodedata.normalize("NFKD", value)
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
 
 def normalize(name: str) -> str:
     """Reduce an entity surface form to a comparison key.
@@ -37,16 +55,21 @@ def normalize(name: str) -> str:
     Applied to BOTH the raw extracted titles and the alias lists in
     aliases.yaml, so aliases can be written naturally ("M. Morrel").
 
-    TODO(you): implement. ~5-10 lines. unicodedata and re are your friends.
+    Matching deliberately does not remove honorifics or leading articles:
+    aliases must opt into those equivalences explicitly.  This prevents broad
+    rules from collapsing distinct characters such as Madame de Villefort and
+    Villefort.
     """
-    raise NotImplementedError("write me — see the module docstring")
+    folded = fold_diacritics(unicodedata.normalize("NFC", name)).casefold()
+    return " ".join(NON_WORD_RE.sub(" ", folded).split())
 
 
 def matches(raw_title: str, aliases: list[str]) -> bool:
     """True if an extracted entity title belongs to the character whose
     alias list this is.
 
-    TODO(you): implement — probably one line once normalize() exists,
-    but you might want honorific-aware fallbacks here instead.
+    Matching remains exact after normalization; there is intentionally no
+    fuzzy or honorific-aware fallback.
     """
-    raise NotImplementedError("write me")
+    key = normalize(raw_title)
+    return any(key == normalize(alias) for alias in aliases)

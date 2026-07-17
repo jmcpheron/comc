@@ -77,7 +77,11 @@ def main() -> None:
         for eid in aslist(row.entity_ids):
             entity_community[eid] = int(row.community)  # deeper levels overwrite
 
-    kept = entities[entities["degree"] >= MIN_DEGREE].copy()
+    # Curated identities are reader link targets and must remain addressable
+    # even when their merged graph degree falls below the visual-noise cutoff.
+    kept = entities[
+        (entities["degree"] >= MIN_DEGREE) | entities["canonical_id"].notna()
+    ].copy()
     # canonical (curated) entities keep their stable id; the rest get slugs
     kept["slug"] = kept.apply(
         lambda r: r["canonical_id"] or slugify(r["title"]), axis=1
@@ -152,7 +156,7 @@ def main() -> None:
         ("communities", communities_json),
     ]:
         (WEB_GRAPH / f"{name}.json").write_text(
-            json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+            json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding="utf-8"
         )
 
     print(f"exported {len(entities_json)} entities ({len(entities)} raw), "

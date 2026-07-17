@@ -35,6 +35,9 @@ export:
 	uv run python -m comc_pipeline.export_web
 	uv run python -m comc_pipeline.export_mentions
 
+test:
+	uv run python -m unittest discover -s tests
+
 timeline:
 	uv run python -m comc_pipeline.build_timeline
 
