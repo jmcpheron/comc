@@ -1,4 +1,4 @@
-import type { Chapter, ChapterMentions, GraphData, ImageDescriptions, TocEntry } from '../types'
+import type { Chapter, ChapterMentions, GraphData, ImageDescriptions, ImageHotspots, TocEntry } from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -38,6 +38,13 @@ export function loadImageDescriptions(): Promise<ImageDescriptions> {
   // absent until the vision pass has run — never block on it
   imagesPromise ??= fetchJson<ImageDescriptions>('images.json').catch(() => ({}))
   return imagesPromise
+}
+
+let imageHotspotsPromise: Promise<ImageHotspots> | undefined
+export function loadImageHotspots(): Promise<ImageHotspots> {
+  // Annotations are curated incrementally; an unmapped image remains a normal figure.
+  imageHotspotsPromise ??= fetchJson<ImageHotspots>('image-hotspots.json').catch(() => ({}))
+  return imageHotspotsPromise
 }
 
 export function imageUrl(figId: string): string {
